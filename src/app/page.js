@@ -334,8 +334,8 @@ export default function Home() {
             Timeline
           </h2>
           <TimelineEvent /> 
-        </div>
-      </section> */}
+        </div>*/}
+      </section> 
 
       <ContactWidget />
       {/* 🌫️ OVERLAY BLUR DI BAGIAN BAWAH */}
