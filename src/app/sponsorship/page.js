@@ -70,7 +70,7 @@ export default function SponsorshipPage() {
           SPONSORSHIP AND PARTNERSHIP OPPORTUNITIES
         </h1>
         <p className="text-slate-400 max-w-2xl mx-auto text-base md:text-lg mb-10">
-          Bergabunglah sebagai mitra strategis Albinaa Festival 2027 dan hubungkan brand Anda dengan ribuan partisipan. Info: <u><b>sponsorship@albinaafestival.id</b></u>
+          Bergabunglah sebagai mitra strategis Albinaa Festival 2027 dan hubungkan brand Anda dengan ribuan partisipan. Kontak: <u><b>sponsorship@albinaafestival.id</b></u>
         </p>
 
         {/* TOMBOL DOWNLOAD */}

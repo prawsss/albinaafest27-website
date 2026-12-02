@@ -207,8 +207,9 @@ function CompetitionCard({ cabang, description, link_logo, link_foto, onOpenModa
 // 3. PAGE UTAMA KOMPETISI
 // ============================================================================
 export default function CompetitionsPage() {
-  const REGISTRATION_URL = "https://tally.so/r/0Vra6Z"
+  const REGISTRATION_URL = "https://tally.so/r/0Vra6Z";
   const [activeModal, setActiveModal] = useState(null);
+  const [showGuidebookModal, setShowGuidebookModal] = useState(false);
 
   return (
     <main className="min-h-screen w-full text-white relative overflow-x-hidden">
@@ -229,38 +230,51 @@ export default function CompetitionsPage() {
 
         <div className="relative z-10 flex flex-col items-center max-w-3xl mx-auto gap-2 md:gap-3 transform-gpu">
           <h1 className="font-display text-4xl md:text-7xl lg:text-8xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-yellow-600 drop-shadow-md mb-2">
-              ALBINAA FESTIVAL Competitions
+            ALBINAA FESTIVAL Competitions
           </h1>
 
           <p className="text-color-muted text-sm md:text-base font-sans max-w-xl leading-relaxed tracking-wide opacity-95">
             Tunjukkan bakat terbaikmu, taklukkan setiap tantangan, dan rebut tahta juara. Berpartisipasilah di ALBINAA FESTIVAL.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 mt-6 w-full justify-center transform-gpu">
-            <div className="relative group transform-gpu w-full sm:w-auto">
+          {/* Baris Tombol CTA */}
+          <div className="flex flex-wrap items-center justify-center gap-4 mt-6 w-full transform-gpu">
+            {/* Tombol Register Now */}
+            <div className="relative group transform-gpu">
               <div className="absolute -inset-1 bg-gradient-to-r from-color-gold to-color-gold-light rounded-full blur-md opacity-30 group-hover:opacity-80 group-hover:blur-xl transition duration-500 transform-gpu pointer-events-none" />
               <a
                 href={REGISTRATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-linear-to-r from-gold to-gold-light text-bg-1 px-8 py-3.5 rounded-full font-display font-bold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center"
-                >
+                className="relative overflow-hidden bg-linear-to-r from-gold to-gold-light text-bg-1 px-8 py-3.5 rounded-full font-display font-bold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center"
+              >
                 Register Now
                 <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-[shine_0.8s_ease-in-out] transform-gpu" />
               </a>
             </div>
-              <a
-                href="https://www.instagram.com/albinaafestival"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-amber/10 hover:bg-white/20 backdrop-blur-md text-sand border border-gold/60 px-8 py-3.5 rounded-full font-display font-semibold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center"
-              >
-                Instagram
-              </a>
+
+            {/* Tombol Download Guidebook */}
+            <button
+              type="button"
+              onClick={() => setShowGuidebookModal(true)}
+              className="bg-amber/10 hover:bg-white/20 backdrop-blur-md text-sand border border-gold/60 px-8 py-3.5 rounded-full font-display font-semibold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center"
+            >
+              Download Guidebook
+            </button>
+
+            {/* Tombol Instagram */}
+            <a
+              href="https://www.instagram.com/albinaafestival"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-amber/10 hover:bg-white/20 backdrop-blur-md text-sand border border-gold/60 px-8 py-3.5 rounded-full font-display font-semibold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center"
+            >
+              Instagram
+            </a>
           </div>
 
           <p className="text-[10px] text-color-muted/60 tracking-widest uppercase mt-4 font-sans">
-            * Silakan unduh atau baca buku panduan sebelum mengisi formulir
+            - Silakan unduh atau baca buku panduan sebelum mengisi formulir
           </p>
         </div>
 
@@ -274,7 +288,7 @@ export default function CompetitionsPage() {
         </div>
       </section>
 
-      <AlimpiadCard id="sport"/>
+      <AlimpiadCard id="sport" />
 
       {/* ================= NEW UNIFIED WRAPPER FOR ALIMPIAD & ALYMPIC ================= */}
       <div className="w-full bg-gradient-to-bl from-transparent via-black/20 to-black/50 relative z-10">
@@ -364,7 +378,58 @@ export default function CompetitionsPage() {
       </div>
       {/* ================= END OF WRAPPER ================= */}
 
-      {/* ================= 4. MODAL POPUP DETAIL LOMBA ================= */}
+      {/* ================= 4A. MODAL POPUP PILIHAN GUIDEBOOK ================= */}
+      <div
+        className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 backdrop-blur-md bg-black/70 ${
+          showGuidebookModal ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+        }`}
+        onClick={() => setShowGuidebookModal(false)}
+      >
+        <div
+          className={`relative w-full max-w-md rounded-2xl bg-neutral-900/79 backdrop-blur-md border border-gold/20 p-6 md:p-8 text-sand shadow-2xl transition-all duration-300 transform ${
+            showGuidebookModal ? "scale-100 translate-y-0" : "scale-95 translate-y-4"
+          }`}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Tombol Close (X) */}
+          <button
+            type="button"
+            onClick={() => setShowGuidebookModal(false)}
+            className="absolute top-4 right-4 text-sand/60 hover:text-sand bg-white/5 hover:bg-white/10 rounded-lg h-8 w-8 flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Close modal"
+          >
+            ✕
+          </button>
+
+          <h3 className="font-display text-xl md:text-2xl font-bold tracking-wide text-gold mt-0.5 mb-2">
+            Pilih Guidebook
+          </h3>
+
+          <div className="flex flex-col gap-3">
+            {/* Opsi 1: ALIMPIAD */}
+            <a
+              href="/PETUNJUK TEKNIS ALIMPIAD ILMIAH - ALBINAA FESTIVAL 2027.pdf"
+              download="Guidebook ALIMPIAD ALBINAA FESTIVAL 2027.pdf"
+              onClick={() => setShowGuidebookModal(false)}
+              className="w-full bg-amber/10 hover:bg-white/20 border border-gold/20 px-5 py-3.5 rounded-xl font-display font-semibold tracking-wider uppercase text-xs text-center transition-all duration-300 hover:scale-[1.02]"
+            >
+              Guidebook ALIMPIAD 2027
+            </a>
+
+            {/* Opsi 2: ALYMPIC */}
+            <a
+              href="/PETUNJUK TEKNIS ALYMPIC - ALBINAA FESTIVAL 2027.pdf"
+              download="Guidebook ALYMPIC ALBINAA FESTIVAL 2027.pdf"
+              onClick={() => setShowGuidebookModal(false)}
+              className="w-full bg-amber/10 hover:bg-white/20 border border-gold/60 px-5 py-3.5 rounded-xl font-display font-semibold tracking-wider uppercase text-xs text-center transition-all duration-300 hover:scale-[1.02]"
+            >
+              Guidebook ALYMPIC 2027
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* ================= 4B. MODAL POPUP DETAIL LOMBA ================= */}
       <div
         className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 backdrop-blur-md bg-black/70 ${
           activeModal ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
