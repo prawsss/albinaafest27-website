@@ -219,11 +219,20 @@ export default function Home() {
             </span>
           </a>
 
-          {/* COUNTDOWN TIMER */}
-          <div className="flex flex-col items-center gap-3 mt-4">
-            <span className="font-display text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-gold">
-              COUNTDOWN TO ALBINAA FESTIVAL 2027
-            </span>
+          {/* COUNTDOWN TIMER DENGAN MASKOT */}
+          <div className="flex flex-col items-center gap-3 mt-4 relative">
+            
+            {/* MASKOT DI ATAS / SAMPING TIMER */}
+            <div className="flex items-center gap-3 mb-1">
+              <img 
+                src="/alfest-time.png" 
+                alt="Maskot Alfest" 
+                className="w-16 h-16 md:w-20 md:h-20 object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.4)] animate-bounce"
+              />
+              <span className="font-display text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-gold">
+                COUNTDOWN TO ALBINAA FESTIVAL 2027
+              </span>
+            </div>
 
             <div className="flex gap-4 md:gap-8 bg-linear-to-t from-[#957b00]/40 to-black/50 backdrop-blur-xs border border-white/30 rounded-2xl px-6 py-4 md:px-10 shadow-2xl">
               {[
@@ -243,17 +252,24 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </div>
+          </div>
       </div>
       
       {/* 2. ABOUT SECTION */}
       <section id="tentang-kami" className="relative py-28 px-6 md:px-12 z-20">
-        <div className="max-w-6xl mx-auto rounded-[2.5rem] bg-sand text-bg-1 p-8 md:p-16 shadow-card-sand">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="max-w-6xl mx-auto rounded-[2.5rem] bg-sand text-bg-1 p-8 md:p-16 shadow-card-sand relative">
+          
+          {/* MASKOT (Diposisikan pas di pojok kanan atas card agar tidak terpotong overflow) */}
+          <div className="absolute -top-10 right-8 z-30 pointer-events-none select-none w-28 md:w-36 animate-bounce">
+            <img 
+              src="alfest-question.png" 
+              alt="Maskot Alfest" 
+              className="w-full h-full object-contain filter drop-shadow-lg"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
             <div className="flex flex-col gap-6">
-              <p className="text-amber-800 text-xs md:text-sm tracking-[0.3em] uppercase font-display font-bold">
-                Tentang Kami
-              </p>
               <h2 className="font-display text-4xl md:text-5xl font-bold text-bg-1 tracking-wide">
                 What's Alfest?
               </h2>

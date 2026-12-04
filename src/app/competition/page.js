@@ -257,7 +257,7 @@ export default function CompetitionsPage() {
             <button
               type="button"
               onClick={() => setShowGuidebookModal(true)}
-              className="bg-amber/10 hover:bg-white/20 backdrop-blur-md text-sand border border-gold/60 px-8 py-3.5 rounded-full font-display font-semibold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center"
+              className="bg-amber/20 hover:bg-black/20 backdrop-blur-md text-sand border border-gold/60 px-8 py-3.5 rounded-full font-display font-semibold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center m-2"
             >
               Download Guidebook
             </button>
@@ -267,31 +267,19 @@ export default function CompetitionsPage() {
               href="https://www.instagram.com/albinaafestival"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-amber/10 hover:bg-white/20 backdrop-blur-md text-sand border border-gold/60 px-8 py-3.5 rounded-full font-display font-semibold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center"
+              className="bg-amber/20 hover:bg-black/20 backdrop-blur-md text-sand border border-gold/60 px-8 py-3.5 rounded-full font-display font-semibold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center"
             >
               Instagram
             </a>
           </div>
-
-          <p className="text-[10px] text-color-muted/60 tracking-widest uppercase mt-4 font-sans">
-            - Silakan unduh atau baca buku panduan sebelum mengisi formulir
-          </p>
         </div>
 
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 opacity-40 z-10">
-          <span className="text-[10px] md:text-xs tracking-[0.3em] uppercase text-color-gold-light font-sans font-medium">
-            Explore Categories
-          </span>
-          <span className="text-md text-color-gold animate-[bounce_2s_infinite]">
-            ↓
-          </span>
-        </div>
       </section>
 
       <AlimpiadCard id="sport" />
 
       {/* ================= NEW UNIFIED WRAPPER FOR ALIMPIAD & ALYMPIC ================= */}
-      <div className="w-full bg-gradient-to-bl from-transparent via-black/20 to-black/50 relative z-10">
+      <div className="w-full bg-linear-to-bl from-transparent via-black/20 to-black/50 relative z-10">
         
         {/* ================= 2. SECTION ALIMPIAD ================= */}
         <section id="alimpiad-sma" className="w-full py-12 md:py-16 px-4 md:px-12">

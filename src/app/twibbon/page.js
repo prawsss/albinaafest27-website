@@ -28,33 +28,34 @@ export default function TwibbonPage() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const size = 1080;
+    const width = 1080;
+    const height = 1350;
 
-    if (canvas.width !== size) canvas.width = size;
-    if (canvas.height !== size) canvas.height = size;
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
 
-    ctx.clearRect(0, 0, size, size);
+    ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = "#FAF7F2";
-    ctx.fillRect(0, 0, size, size);
+    ctx.fillRect(0, 0, width, height);
 
     if (userImgObj) {
       const baseScale = Math.max(
-        size / userImgObj.width,
-        size / userImgObj.height
+        width / userImgObj.width,
+        height / userImgObj.height
       );
       const finalScale = baseScale * scale;
 
       const drawWidth = userImgObj.width * finalScale;
       const drawHeight = userImgObj.height * finalScale;
 
-      const offsetX = (size - drawWidth) / 2 + position.x;
-      const offsetY = (size - drawHeight) / 2 + position.y;
+      const offsetX = (width - drawWidth) / 2 + position.x;
+      const offsetY = (height - drawHeight) / 2 + position.y;
 
       ctx.drawImage(userImgObj, offsetX, offsetY, drawWidth, drawHeight);
     }
 
     if (frameImgObj) {
-      ctx.drawImage(frameImgObj, 0, 0, size, size);
+      ctx.drawImage(frameImgObj, 0, 0, width, height);
     }
   }, [userImgObj, frameImgObj, scale, position]);
 
@@ -168,7 +169,7 @@ export default function TwibbonPage() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative w-full aspect-square rounded-2xl overflow-hidden border-2 border-black/60 bg-[#EFE9DF] cursor-grab active:cursor-grabbing select-none touch-none"
+          className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-black/60 bg-[#EFE9DF] cursor-grab active:cursor-grabbing select-none touch-none"
         >
           <canvas ref={canvasRef} className="w-full h-full object-contain pointer-events-none" />
           {!userImgObj && (
@@ -248,7 +249,7 @@ export default function TwibbonPage() {
       </div>
 
       <p className="text-md text-center text-neutral-600 mt-8">
-          ingin membuat twibbon untuk event anda, murah dan tanpa watermark?<br/>hubungi <strong className="text-[#111]">@xoseno</strong> di instagram!
+        ingin membuat twibbon untuk event anda, murah dan tanpa watermark?<br />hubungi <strong className="text-[#111]">@xoseno</strong> di instagram!
       </p>
     </main>
   );
