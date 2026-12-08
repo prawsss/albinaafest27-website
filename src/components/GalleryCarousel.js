@@ -45,8 +45,8 @@ export default function GalleryCarousel() {
         />
 
         {/* Gradient Overlay & Zoom Hint */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
-          <span className="bg-gold text-slate-950 font-sans text-xs px-4 py-2 rounded-full shadow-lg tracking-wider uppercase transform translate-y-2 group-hover:translate-y-0 transition-transform">
+        <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+          <span className="bg-gold text-slate-950 font-sans text-xs px-4 py-2 rounded-full shadow-lg tracking-wider transform translate-y-2 group-hover:translate-y-0 transition-transform">
             Klik untuk Memperbesar
           </span>
         </div>

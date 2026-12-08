@@ -214,6 +214,16 @@ export default function CompetitionsPage() {
   return (
     <main className="min-h-screen w-full text-white relative overflow-x-hidden">
       
+      {/* ================= GLOBAL BACKGROUND (MENUTUPI SAMPAI KE BAWAH) ================= */}
+      <div className="fixed inset-0 w-full h-full z-[-2] pointer-events-none">
+        <img
+          src="/backdrop-comp.webp"
+          alt="Global Background"
+          className="w-full h-full object-cover opacity-60"
+        />
+        <div className="absolute inset-0 bg-black/75" />
+      </div>
+
       {/* ================= 1. HERO CTA SECTION ================= */}
       <section className="relative h-[75vh] md:h-[82vh] w-full flex flex-col items-center justify-center text-center px-6 pt-16 pb-6 overflow-hidden">
         <div className="absolute inset-0 w-full h-full z-0">
@@ -302,6 +312,9 @@ export default function CompetitionsPage() {
               <h2 className="text-2xl md:text-5xl font-bold font-display text-color-main mt-1 tracking-wider" style={{ fontFamily: "var(--font-display)" }}>
                 ALIMPIAD Ilmiah
               </h2>
+              <p className="text-slate-200 text-center font-sans text-md md:text-base leading-relaxed opacity-90 group-hover:opacity-100 transition-opacity duration-500 mt-5 drop-shadow-sm max-w-2xl">
+                  ALIMPIAD Ilmiah merupakan acara perlombaan eksternal yang melibatkan pelajar SMA di area Jabodetabek.
+              </p>
               <div className="w-12 md:w-16 h-[1px] bg-color-gold/30 mx-auto mt-4" />
             </div>
 
@@ -341,8 +354,11 @@ export default function CompetitionsPage() {
               </div>
               <span className="text-color-gold text-[10px] md:text-xs tracking-[0.3em] uppercase font-semibold font-sans">Tingkat Sekolah Dasar</span>
               <h2 className="text-2xl md:text-5xl font-bold font-display text-color-main mt-1 tracking-wider" style={{ fontFamily: "var(--font-display)" }}>
-                ALYMPIC Ilmiah
+                ALYMPIC
               </h2>
+              <p className="text-slate-200 text-center font-sans text-md md:text-base leading-relaxed opacity-90 group-hover:opacity-100 transition-opacity duration-500 mt-5 drop-shadow-sm max-w-2xl">
+                  ALYMPIC adalah perlombaan ilmiah berskala nasional untuk jenjang SD yang bertujuan merealisasikan bakat unggul di usia dini. Kompetisi ini terbagi menjadi dua kategori partisipasi: secara luring (offline) khusus untuk wilayah Jawa Barat, Jakarta, dan Banten, serta secara daring (online) yang terbuka secara nasional bagi pelajar se-Indonesia.
+              </p>
               <div className="w-12 md:w-16 h-[1px] bg-color-gold/30 mx-auto mt-4" />
             </div>
 

@@ -220,38 +220,38 @@ export default function Home() {
           </a>
 
           {/* COUNTDOWN TIMER DENGAN MASKOT */}
-          <div className="flex flex-col items-center gap-3 mt-4 relative">
+          <div className="flex flex-col items-center gap-2 mt-4 relative">
             
-            {/* MASKOT DI ATAS / SAMPING TIMER */}
-            <div className="flex items-center gap-3 mb-1">
-              <img 
-                src="/alfest-time.png" 
-                alt="Maskot Alfest" 
-                className="w-16 h-16 md:w-20 md:h-20 object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.4)] animate-bounce"
-              />
-              <span className="font-display text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-gold">
-                COUNTDOWN TO ALBINAA FESTIVAL 2027
-              </span>
-            </div>
+  {/* MASKOT DI ATAS / SAMPING TIMER */}
+  <div className="flex items-center gap-3 mb-1">
+    <img 
+      src="/alfest-time.png" 
+      alt="Maskot Alfest" 
+      className="w-16 h-16 md:w-20 md:h-20 object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.4)] animate-bounce"
+    />
+    <span className="font-display text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-gold">
+      COUNTDOWN TO ALBINAA FESTIVAL 2027
+    </span>
+  </div>
 
-            <div className="flex gap-4 md:gap-8 bg-linear-to-t from-[#957b00]/40 to-black/50 backdrop-blur-xs border border-white/30 rounded-2xl px-6 py-4 md:px-10 shadow-2xl">
-              {[
-                [isMounted ? timeLeft.Hari : "00", "Hari"],
-                [isMounted ? timeLeft.Jam : "00", "Jam"],
-                [isMounted ? timeLeft.Menit : "00", "Menit"],
-                [isMounted ? timeLeft.Detik : "00", "Detik"],
-              ].map(([val, label]) => (
-                <div key={label} className="flex flex-col items-center min-w-[50px]">
-                  <span className="text-3xl md:text-4xl font-bold text-gold-light font-display tracking-normal">
-                    {val}
-                  </span>
-                  <span className="text-[10px] text-text-muted uppercase tracking-widest mt-1 font-sans font-semibold">
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+  <div className="flex gap-4 md:gap-8 bg-linear-to-t from-[#957b00]/40 to-black/50 backdrop-blur-xs border border-white/30 rounded-2xl px-6 py-4 md:px-10 mb-6 shadow-2xl">
+    {[
+      [isMounted ? timeLeft.Hari : "00", "Hari"],
+      [isMounted ? timeLeft.Jam : "00", "Jam"],
+      [isMounted ? timeLeft.Menit : "00", "Menit"],
+      [isMounted ? timeLeft.Detik : "00", "Detik"],
+    ].map(([val, label]) => (
+      <div key={label} className="flex flex-col items-center min-w-[50px]">
+        <span className="text-3xl md:text-4xl font-bold text-gold-light font-display tracking-normal">
+          {val}
+        </span>
+        <span className="text-[10px] text-text-muted uppercase tracking-widest mt-1 font-sans font-semibold">
+          {label}
+        </span>
+      </div>
+    ))}
+  </div>
+</div>
           </div>
       </div>
       
