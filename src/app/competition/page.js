@@ -70,12 +70,6 @@ const daftarLombaALIMPIAD = [
     link_logo: "/logo_olimpiade_sma.png",
     link_foto: "/cover_alimpiad.webp"
   },
-  {
-    cabang: "ALBINAA SCIENCE EXHIBITION",
-    description: "Ajang inovasi dan eksperimen sains kreatif untuk memamerkan karya ilmiah canggih.",
-    link_logo: "/logo_olimpiade_sma.png",
-    link_foto: "/cover_alimpiad.webp"
-  }
 ];
 
 // ============================================================================
@@ -107,7 +101,7 @@ const daftarLombaALMPIC = [
     link_foto: "/cover_alympic.webp"
   },
   {
-    cabang: "Cipta Cerpen",
+    cabang: "Cipta Cerpen (online)",
     description: "Kompetisi merangkai jalinan kisah fiksi pendek yang kreatif, emosional, dan inspiratif.",
     link_logo: "/logo_olimpiade_sd.png",
     link_foto: "/cover_alympic.webp"
