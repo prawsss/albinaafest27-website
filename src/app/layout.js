@@ -28,6 +28,7 @@ export const metadata = {
     "sma it albinaa", 
     "lomba albinaa", 
     "bekasi lomba",
+    "lomba",
     // Otomatis mengambil cabang-cabang lomba dari data kamu agar SEO makin kuat
     "PIDATO", "SPEECH", "MHQ", "PUISI", "CIPTA CERPEN", "MTQ", "ADZAN", 
     "ALBINAA CERDAS CERMAT", "POSTER", "STORY TELLING", "ALBINAA SCIENCE EXHIBITION"

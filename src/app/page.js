@@ -187,11 +187,11 @@ export default function Home() {
               href="/competition"
               className="bg-linear-to-r from-gold to-gold-light text-bg-1 px-8 py-3.5 rounded-full font-display font-bold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 shadow-gold-glow inline-block text-center"
             >
-              Daftar Sekarang
+              REGISTER NOW
             </Link>
             <button
               onClick={() => {
-                const element = document.getElementById("tentang-kami");
+                const element = document.getElementById("ABOUT-US");
                 if (element) {
                   element.scrollIntoView({
                     behavior: "smooth",
@@ -201,7 +201,7 @@ export default function Home() {
               }}
               className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-sand border border-gold/40 px-8 py-3.5 rounded-full font-display font-semibold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center"
             >
-              Tentang Kami
+              ABOUT US
             </button>
           </div>
 
