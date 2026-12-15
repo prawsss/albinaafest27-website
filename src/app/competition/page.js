@@ -399,19 +399,24 @@ export default function CompetitionsPage() {
             ✕
           </button>
 
-          <h3 className="font-display text-xl md:text-2xl font-bold tracking-wide text-gold mt-0.5 mb-2">
-            Pilih Guidebook
-          </h3>
-
           <div className="flex flex-col gap-3">
             {/* Opsi 1: ALIMPIAD */}
             <a
               href="/PETUNJUK TEKNIS ALIMPIAD ILMIAH - ALBINAA FESTIVAL 2027.pdf"
-              download="Guidebook ALIMPIAD ALBINAA FESTIVAL 2027.pdf"
+              download="Guidebook ALIMPIAD Ilmiah ALBINAA FESTIVAL 2027.pdf"
               onClick={() => setShowGuidebookModal(false)}
               className="w-full bg-amber/10 hover:bg-white/20 border border-gold/20 px-5 py-3.5 rounded-xl font-display font-semibold tracking-wider uppercase text-xs text-center transition-all duration-300 hover:scale-[1.02]"
             >
-              Guidebook ALIMPIAD 2027
+              Guidebook ALIMPIAD Ilmiah 2027
+            </a>
+
+            <a
+              href="/GUIDEBOOK ALIMPIAD SPORT.pdf"
+              download="Guidebook ALIMPIAD Sport ALBINAA FESTIVAL 2027.pdf"
+              onClick={() => setShowGuidebookModal(false)}
+              className="w-full bg-amber/10 hover:bg-white/20 border border-gold/20 px-5 py-3.5 rounded-xl font-display font-semibold tracking-wider uppercase text-xs text-center transition-all duration-300 hover:scale-[1.02]"
+            >
+              Guidebook ALIMPIAD Sport 2027
             </a>
 
             {/* Opsi 2: ALYMPIC */}
