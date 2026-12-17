@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.93.0",
     "next": "^16.5.1",
     "postcss": "^8.5.28",
     "react": "^19.3.1",

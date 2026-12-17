@@ -1,12 +1,12 @@
 "use client";
 
-import TimelineEvent from '../components/TimelineEvent';
 import Image from "next/image"
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import ContactWidget from "../components/ContactWidget";
 import EventGrid from "../components/EventGrid";
 import GalleryCarousel from "../components/GalleryCarousel";
+import HorizontalEventTimelineCarousel from "@/components/HorizontalEventTimelineCarousel";
 
 export default function Home() {
   const TARGET_DATE = "2027-01-10T00:00:00";
@@ -163,7 +163,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-bg-1/70 via-bg-1/40 to-bg-1/90 backdrop-blur-[2px]" />
 
-        <div className="relative z-10 flex flex-col items-center gap-6 px-4 w-full max-w-4xl pt-16">
+       <div className="relative z-10 flex flex-col items-center gap-1 px-4 w-full max-w-4xl pt-24 md:pt-28">
           <p className="text-gold text-xs md:text-sm tracking-[0.4em] uppercase font-display font-semibold">
             get ready for
           </p>
@@ -182,7 +182,7 @@ export default function Home() {
             "Chase The Gold, Shine The World"
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 mt-2">
+          <div className="flex flex-col sm:flex-row gap-4 mt-1">
             <Link
               href="/competition"
               className="bg-linear-to-r from-gold to-gold-light text-bg-1 px-8 py-3.5 rounded-full font-display font-bold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 shadow-gold-glow inline-block text-center"
@@ -209,7 +209,7 @@ export default function Home() {
             href="https://maps.app.goo.gl/cr8cgRvFsaWW2uZP9"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-text-muted hover:text-gold-light transition-all duration-300 group mt-2"
+            className="flex items-center gap-2 text-text-muted hover:text-gold-light transition-all duration-300 group mt-0"
           >
             <span className="transition-transform duration-300 group-hover:scale-125">
               🗺️
@@ -220,7 +220,7 @@ export default function Home() {
           </a>
 
           {/* COUNTDOWN TIMER DENGAN MASKOT */}
-          <div className="flex flex-col items-center gap-2 mt-4 relative">
+          <div className="flex flex-col items-center gap-1 mt-2 relative">
             
   {/* MASKOT DI ATAS / SAMPING TIMER */}
   <div className="flex items-center gap-3 mb-1">
@@ -344,13 +344,10 @@ export default function Home() {
           </div>
         </div>
 
-        {/* SEKSI TIMELINE 
-        <div className="w-full mt-20">
-          <h2 className="text-center font-display text-3xl md:text-5xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-yellow-600">
-            Timeline
-          </h2>
-          <TimelineEvent /> 
-        </div>*/}
+       {/* SEKSI TIMELINE */}
+<div className="w-full mt-12">
+  <HorizontalEventTimelineCarousel />
+</div>
       </section> 
 
       <ContactWidget />
