@@ -7,6 +7,7 @@ const CANVAS_HEIGHT = 1350;
 const FRAME_SRC = "/twibbon.png";
 const DEFAULT_POSITION = { x: 0, y: 0 };
 const DEFAULT_SCALE = 1;
+const SHARE_TEXT = "Yuk bikin twibbon Albinaa Festival 2027 juga!";
 
 export default function TwibbonPage() {
   const [userImgObj, setUserImgObj] = useState(null);
@@ -14,6 +15,8 @@ export default function TwibbonPage() {
   const [scale, setScale] = useState(DEFAULT_SCALE);
   const [position, setPosition] = useState(DEFAULT_POSITION);
   const [isDragging, setIsDragging] = useState(false);
+  const [showDownloadedPrompt, setShowDownloadedPrompt] = useState(false);
+  const [shareStatus, setShareStatus] = useState("");
 
   const canvasRef = useRef(null);
   const lastPointerPos = useRef(DEFAULT_POSITION);
@@ -79,6 +82,7 @@ export default function TwibbonPage() {
       const img = new Image();
       img.onload = () => {
         setUserImgObj(img);
+        setShowDownloadedPrompt(false);
         resetTransform();
       };
       img.src = reader.result;
@@ -127,6 +131,34 @@ export default function TwibbonPage() {
     link.download = "twibbon-AlbinaaFestival2027.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
+
+    setShowDownloadedPrompt(true);
+    setShareStatus("");
+  };
+
+  const handleSharePage = async () => {
+    const shareUrl = window.location.href;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "Buat Twibbon — Albinaa Festival 2027",
+          text: SHARE_TEXT,
+          url: shareUrl,
+        });
+        setShareStatus("Makasih udah dibagikan!");
+        return;
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(`${SHARE_TEXT} ${shareUrl}`);
+      setShareStatus("Link disalin! Tinggal paste ke temen-temen.");
+    } catch {
+      setShareStatus(`Bagikan link ini ke temen-temen: ${shareUrl}`);
+    }
   };
 
   return (
@@ -196,6 +228,38 @@ export default function TwibbonPage() {
           </div>
         )}
 
+        {/* Prompt setelah Download */}
+        {showDownloadedPrompt && (
+          <div className="bg-[#FEF08A] border-2 border-black/60 rounded-2xl p-3.5 shadow-[2px_2px_0px_rgba(0,0,0,0.6)] space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="text-sm font-bold text-neutral-900">
+                  ok selesai coba cek galeri deh
+                 </p>
+                <p className="text-xs text-neutral-700 mt-0.5">
+                  Jangan lupa dishare - salam albinaa festival #chasethegoldshinetheworld
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowDownloadedPrompt(false)}
+                aria-label="Tutup pesan"
+                className="text-xs font-bold px-2 py-0.5 rounded-lg bg-white/70 hover:bg-white border border-black/40 cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleSharePage}
+              className="w-full py-2 px-3 rounded-xl bg-[#DDD6FE] hover:bg-[#C4B5FD] border border-black/60 font-bold text-xs text-neutral-900 transition cursor-pointer"
+            >
+              🔗 klik untuk viralin
+            </button>
+          </div>
+        )}
+
         {/* Tombol Aksi */}
         <div className="flex flex-col gap-3">
           <div className="grid grid-cols-2 gap-2">
@@ -229,6 +293,20 @@ export default function TwibbonPage() {
           >
             Download Twibbon
           </button>
+
+          <button
+            type="button"
+            onClick={handleSharePage}
+            className="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-neutral-100 border border-black/60 font-semibold text-xs text-neutral-800 transition shadow-[2px_2px_0px_rgba(0,0,0,0.6)] active:translate-y-0.5 cursor-pointer"
+          >
+            🔗 Share Halaman Ini
+          </button>
+
+          {shareStatus && (
+            <p className="text-xs text-center font-medium text-neutral-700 bg-white/80 py-2 px-3 rounded-xl border border-black/40">
+              {shareStatus}
+            </p>
+          )}
         </div>
       </div>
 
