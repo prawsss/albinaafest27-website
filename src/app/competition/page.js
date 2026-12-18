@@ -219,18 +219,18 @@ export default function CompetitionsPage() {
       </div>
 
       {/* ================= 1. HERO CTA SECTION ================= */}
-      <section className="relative h-[75vh] md:h-[82vh] w-full flex flex-col items-center justify-center text-center px-6 pt-16 pb-6 overflow-hidden">
+      <section className="relative min-h-screen w-full flex flex-col items-center justify-center text-center px-6 pt-16 pb-6 overflow-hidden">
         <div className="absolute inset-0 w-full h-full z-0">
           <img
             src="/competition_hero.webp"
             alt="Alfest Competitions Hero"
-            className="w-full h-full object-center object-cover opacity-100"
+            className="absolute inset-0 w-full h-full object-cover -z-10"
           />
           {/* Overlay gradien gelap berlapis agar gambar belakang meredup elegan dan foreground kontras */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/90 to-white/10 backdrop-blur-xs" />
         </div>
 
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-color-gold/5 rounded-full blur-[100px] md:blur-[130px] pointer-events-none z-0" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-color-gold/5 rounded-full blur-[200px] md:blur-[130px] pointer-events-none z-0" />
 
         <div className="relative z-10 flex flex-col items-center max-w-3xl mx-auto gap-2 md:gap-3 transform-gpu">
           <h1 className="font-display text-4xl md:text-7xl lg:text-8xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-yellow-600 drop-shadow-md mb-2">
