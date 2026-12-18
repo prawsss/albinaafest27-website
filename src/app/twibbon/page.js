@@ -1,84 +1,95 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
+
+const CANVAS_WIDTH = 1080;
+const CANVAS_HEIGHT = 1350;
+const FRAME_SRC = "/twibbon.png";
+const DEFAULT_POSITION = { x: 0, y: 0 };
+const DEFAULT_SCALE = 1;
 
 export default function TwibbonPage() {
-  const [role, setRole] = useState("peserta");
-  const [userImgObj, setUserImgObj] = useState(null); // Simpan objek Image yang sudah loaded
-  const [frameImgObj, setFrameImgObj] = useState(null); // Simpan objek Frame yang sudah loaded
-  const [scale, setScale] = useState(1);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [userImgObj, setUserImgObj] = useState(null);
+  const [frameImgObj, setFrameImgObj] = useState(null);
+  const [scale, setScale] = useState(DEFAULT_SCALE);
+  const [position, setPosition] = useState(DEFAULT_POSITION);
   const [isDragging, setIsDragging] = useState(false);
 
   const canvasRef = useRef(null);
-  const lastPointerPos = useRef({ x: 0, y: 0 });
+  const lastPointerPos = useRef(DEFAULT_POSITION);
 
-  const frameSrc =
-    role === "peserta" ? "/twibbon_peserta.png" : "/twibbon_panitia.png";
-
-  // 1. Preload gambar frame twibbon hanya saat role berubah (anti-flicker)
+  // Preload frame twibbon sekali saat komponen mount
   useEffect(() => {
+    let active = true;
     const img = new Image();
-    img.src = frameSrc;
-    img.onload = () => setFrameImgObj(img);
-  }, [frameSrc]);
+    img.src = FRAME_SRC;
+    img.onload = () => {
+      if (active) setFrameImgObj(img);
+    };
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  // 2. Render canvas secara instan dari objek gambar yang sudah di-cache di memori
+  // Render canvas dari objek gambar yang sudah di-cache di memori
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const width = 1080;
-    const height = 1350;
 
-    if (canvas.width !== width) canvas.width = width;
-    if (canvas.height !== height) canvas.height = height;
+    if (canvas.width !== CANVAS_WIDTH) canvas.width = CANVAS_WIDTH;
+    if (canvas.height !== CANVAS_HEIGHT) canvas.height = CANVAS_HEIGHT;
 
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
     ctx.fillStyle = "#FAF7F2";
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
     if (userImgObj) {
       const baseScale = Math.max(
-        width / userImgObj.width,
-        height / userImgObj.height
+        CANVAS_WIDTH / userImgObj.width,
+        CANVAS_HEIGHT / userImgObj.height
       );
       const finalScale = baseScale * scale;
 
       const drawWidth = userImgObj.width * finalScale;
       const drawHeight = userImgObj.height * finalScale;
 
-      const offsetX = (width - drawWidth) / 2 + position.x;
-      const offsetY = (height - drawHeight) / 2 + position.y;
+      const offsetX = (CANVAS_WIDTH - drawWidth) / 2 + position.x;
+      const offsetY = (CANVAS_HEIGHT - drawHeight) / 2 + position.y;
 
       ctx.drawImage(userImgObj, offsetX, offsetY, drawWidth, drawHeight);
     }
 
     if (frameImgObj) {
-      ctx.drawImage(frameImgObj, 0, 0, width, height);
+      ctx.drawImage(frameImgObj, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
     }
   }, [userImgObj, frameImgObj, scale, position]);
+
+  const resetTransform = useCallback(() => {
+    setScale(DEFAULT_SCALE);
+    setPosition(DEFAULT_POSITION);
+  }, []);
 
   const handleImageUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
     const reader = new FileReader();
     reader.onload = () => {
       const img = new Image();
-      img.src = reader.result;
       img.onload = () => {
         setUserImgObj(img);
-        setScale(1);
-        setPosition({ x: 0, y: 0 });
+        resetTransform();
       };
+      img.src = reader.result;
     };
     reader.readAsDataURL(file);
+    e.target.value = "";
   };
 
-  // 3. Mekanisme Drag berbasis Delta & Pointer Capture (1:1 akurat dengan jari/kursor)
   const handlePointerDown = (e) => {
     if (!userImgObj) return;
-    e.currentTarget.setPointerCapture(e.pointerId); // Kunci pointer meski keluar area box
+    e.currentTarget.setPointerCapture(e.pointerId);
     setIsDragging(true);
     lastPointerPos.current = { x: e.clientX, y: e.clientY };
   };
@@ -86,11 +97,10 @@ export default function TwibbonPage() {
   const handlePointerMove = (e) => {
     if (!isDragging || !userImgObj || !canvasRef.current) return;
 
-    // Hitung rasio skala asli canvas (1080) dibanding ukuran tampil di layar
     const rect = canvasRef.current.getBoundingClientRect();
-    const ratio = 1080 / rect.width;
+    if (!rect.width) return;
 
-    // Hitung selisih perpindahan dari frame sebelumnya
+    const ratio = CANVAS_WIDTH / rect.width;
     const deltaX = (e.clientX - lastPointerPos.current.x) * ratio;
     const deltaY = (e.clientY - lastPointerPos.current.y) * ratio;
 
@@ -104,20 +114,17 @@ export default function TwibbonPage() {
 
   const handlePointerUp = (e) => {
     if (!isDragging) return;
-    e.currentTarget.releasePointerCapture(e.pointerId);
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
     setIsDragging(false);
-  };
-
-  const handleReset = () => {
-    setScale(1);
-    setPosition({ x: 0, y: 0 });
   };
 
   const handleDownload = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const link = document.createElement("a");
-    link.download = `twibbon-${role}-AlbinaaFestival2027.png`;
+    link.download = "twibbon-AlbinaaFestival2027.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
   };
@@ -131,38 +138,12 @@ export default function TwibbonPage() {
         </a>
         <h1 className="text-3xl font-bold tracking-tight">Buat Twibbon‼️</h1>
         <p className="text-sm text-neutral-600 mt-1">
-          Pilih kategori, ambil atau unggah foto, lalu atur posisinya.
+          Ambil atau unggah foto, lalu atur posisinya.
         </p>
       </div>
 
       {/* Card Utama */}
       <div className="max-w-md w-full bg-[#FAF7F2] border-2 border-black/60 rounded-3xl p-5 shadow-[4px_4px_0px_rgba(0,0,0,0.6)] space-y-5">
-        {/* Pilihan Role */}
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            onClick={() => setRole("peserta")}
-            className={`py-2.5 px-4 rounded-2xl font-semibold text-sm border border-black/60 transition cursor-pointer ${
-              role === "peserta"
-                ? "bg-[#FEF08A] shadow-[2px_2px_0px_rgba(0,0,0,0.6)]"
-                : "bg-white/70 hover:bg-[#FEF08A]/40"
-            }`}
-          >
-            Peserta
-          </button>
-          <button
-            type="button"
-            onClick={() => setRole("panitia")}
-            className={`py-2.5 px-4 rounded-2xl font-semibold text-sm border border-black/60 transition cursor-pointer ${
-              role === "panitia"
-                ? "bg-[#DDD6FE] shadow-[2px_2px_0px_rgba(0,0,0,0.6)]"
-                : "bg-white/70 hover:bg-[#DDD6FE]/40"
-            }`}
-          >
-            Panitia
-          </button>
-        </div>
-
         {/* Preview Canvas */}
         <div
           onPointerDown={handlePointerDown}
@@ -171,7 +152,10 @@ export default function TwibbonPage() {
           onPointerCancel={handlePointerUp}
           className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-black/60 bg-[#EFE9DF] cursor-grab active:cursor-grabbing select-none touch-none"
         >
-          <canvas ref={canvasRef} className="w-full h-full object-contain pointer-events-none" />
+          <canvas
+            ref={canvasRef}
+            className="w-full h-full object-contain pointer-events-none"
+          />
           {!userImgObj && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <span className="bg-white/90 px-3 py-1.5 rounded-xl text-xs font-medium border border-black/60">
@@ -190,7 +174,7 @@ export default function TwibbonPage() {
                 <span>{Math.round(scale * 100)}%</span>
                 <button
                   type="button"
-                  onClick={handleReset}
+                  onClick={resetTransform}
                   className="text-[11px] px-2 py-0.5 rounded-lg bg-neutral-200 hover:bg-neutral-300 border border-black/40 cursor-pointer"
                 >
                   Reset
@@ -249,7 +233,8 @@ export default function TwibbonPage() {
       </div>
 
       <p className="text-md text-center text-neutral-600 mt-8">
-        ingin membuat twibbon untuk event anda, murah dan tanpa watermark?<br />hubungi <strong className="text-[#111]">@xoseno</strong> di instagram!
+        ingin membuat twibbon untuk event anda, murah dan tanpa watermark?<br />
+        hubungi <strong className="text-[#111]">@xoseno</strong> di instagram!
       </p>
     </main>
   );
