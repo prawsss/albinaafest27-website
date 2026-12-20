@@ -9,7 +9,7 @@ const DEFAULT_POSITION = { x: 0, y: 0 };
 const DEFAULT_SCALE = 1;
 const SHARE_TEXT = "Yuk bikin twibbon Albinaa Festival 2027 juga!";
 
-const CAPTION_PANITIA = `​⟦🌙✨ I'm ready to participate in 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕 ‼️🪔 ⟧
+const CAPTION_PESERTA = `​⟦🌙✨ I'm ready to participate in 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕 ‼️🪔 ⟧
 "𝑪𝒉𝒂𝒔𝒆 𝑻𝒉𝒆 𝑮𝒐𝒍𝒅, 𝑺𝒉𝒊𝒏𝒆 𝑻𝒉𝒆 𝑾𝒐𝒓𝒍𝒅"
 ・・・・★・・・・★ ・・・・
 ​Bersiaplah unjuk kemampuan dan menyinari peradaban! Hai semua, namaku ✦[Nama]✦, siap untuk mengejar juara 🏆 dan menebar kebaikan untuk sesama. ✨
@@ -23,7 +23,7 @@ albinaafestival.id/twibbon
 #albinaafestival2027
 @albinaafestival`;
 
-const CAPTION_PESERTA = `⟦🌙✨ Ready to witness the greatness at 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕 ‼️🪔 ⟧
+const CAPTION_PANITIA = `⟦🌙✨ Ready to witness the greatness at 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕 ‼️🪔 ⟧
 "𝑪𝒉𝒂𝒔𝒆 𝑻𝒉𝒆 𝑮𝒐𝒍𝒅, 𝑺𝒉𝒊𝒏𝒆 𝑻𝒉𝒆 𝑾𝒐𝒓𝒍𝒅"
 ・・・・★・・・・★ ・・・・
 Saatnya menjadi saksi lahirnya para juara dan sinar peradaban! Nama saya [Nama], dan kami dari jajaran Official / Panitia 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕 siap menyambut antusiasme dan semangat terbaik kalian semua. 🏆✨
@@ -203,7 +203,7 @@ export default function TwibbonPage() {
       await navigator.clipboard.writeText(text);
     } catch {
       const textarea = document.createElement("textarea");
-      textarea.value = text;
+      textarea.value = text;   
       textarea.setAttribute("readonly", "");
       textarea.style.position = "fixed";
       textarea.style.opacity = "0";
@@ -293,10 +293,10 @@ export default function TwibbonPage() {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-neutral-900">
-                  Downloaded! 🎉
+                  udah kedownload, coba cek galeri
                 </p>
                 <p className="text-xs text-neutral-700 mt-0.5">
-                  Jangan lupa bagikan ke temen-temen biar makin rame!
+                  Jangan lupa share ke temen-temen biar makin rame
                 </p>
               </div>
               <button
@@ -314,7 +314,7 @@ export default function TwibbonPage() {
               onClick={handleSharePage}
               className="w-full py-2 px-3 rounded-xl bg-[#DDD6FE] hover:bg-[#C4B5FD] border border-black/60 font-bold text-xs text-neutral-900 transition cursor-pointer"
             >
-              🔗 Bagikan ke Temen-Temen
+              🔗 share klik disini
             </button>
           </div>
         )}
@@ -345,7 +345,7 @@ export default function TwibbonPage() {
                 : "📋Caption Peserta"}
             </button>
           </div>
-          <p className="text-xs font-sans text-neutral-800">
+          <p className="text-xs font-sans text-neutral-800 mt-2">
             itu namanya diganti, sama teks harapan yang di caption peserta juga boleh diganti
           </p>
         </div>
