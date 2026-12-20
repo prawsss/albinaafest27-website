@@ -9,6 +9,35 @@ const DEFAULT_POSITION = { x: 0, y: 0 };
 const DEFAULT_SCALE = 1;
 const SHARE_TEXT = "Yuk bikin twibbon Albinaa Festival 2027 juga!";
 
+const CAPTION_PANITIA = `​⟦🌙✨ I'm ready to participate in 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕 ‼️🪔 ⟧
+"𝑪𝒉𝒂𝒔𝒆 𝑻𝒉𝒆 𝑮𝒐𝒍𝒅, 𝑺𝒉𝒊𝒏𝒆 𝑻𝒉𝒆 𝑾𝒐𝒓𝒍𝒅"
+・・・・★・・・・★ ・・・・
+​Bersiaplah unjuk kemampuan dan menyinari peradaban! Hai semua, namaku ✦[Nama]✦, siap untuk mengejar juara 🏆 dan menebar kebaikan untuk sesama. ✨
+​Di 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕, harapan saya adalah bisa membuktikan kemampuan saya dan berpartisipasi dalam kegiatan yang bermanfaat bagi diri dan sesama. 🌟
+​So, what are you waiting for? Come join the fun‼️
+✨ 🕌 𝑨 𝑳 𝑩 𝑰 𝑵 𝑨 𝑨   𝑭 𝑬 𝑺 𝑻 𝑰 𝑽 𝑨 𝑳   𝟐 𝟎 𝟐 𝟕 🌌✨
+​════════════════════════
+Buat twibbonmu di:
+albinaafestival.id/twibbon
+
+#albinaafestival2027
+@albinaafestival`;
+
+const CAPTION_PESERTA = `⟦🌙✨ Ready to witness the greatness at 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕 ‼️🪔 ⟧
+"𝑪𝒉𝒂𝒔𝒆 𝑻𝒉𝒆 𝑮𝒐𝒍𝒅, 𝑺𝒉𝒊𝒏𝒆 𝑻𝒉𝒆 𝑾𝒐𝒓𝒍𝒅"
+・・・・★・・・・★ ・・・・
+Saatnya menjadi saksi lahirnya para juara dan sinar peradaban! Nama saya [Nama], dan kami dari jajaran Official / Panitia 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕 siap menyambut antusiasme dan semangat terbaik kalian semua. 🏆✨
+Melalui 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕, kami berkomitmen untuk menghadirkan wadah kompetisi yang suportif, inspiratif, dan penuh nilai kebaikan bagi seluruh peserta maupun masyarakat luas. 🌟
+So, what are you waiting for? Let's make history together‼️
+✨ 🕌 𝑨 𝑳 𝑩 𝑰 𝑵 𝑨 𝑨   𝑭 𝑬 𝑺 𝑻 𝑰 𝑽 𝑨 𝑳   𝟐 𝟎 𝟐 𝟕 🌌✨
+
+​════════════════════════
+Buat twibbonmu di:
+albinaafestival.id/twibbon
+
+#albinaafestival2027
+@albinaafestival`;
+
 export default function TwibbonPage() {
   const [userImgObj, setUserImgObj] = useState(null);
   const [frameImgObj, setFrameImgObj] = useState(null);
@@ -17,9 +46,11 @@ export default function TwibbonPage() {
   const [isDragging, setIsDragging] = useState(false);
   const [showDownloadedPrompt, setShowDownloadedPrompt] = useState(false);
   const [shareStatus, setShareStatus] = useState("");
+  const [copiedType, setCopiedType] = useState(null);
 
   const canvasRef = useRef(null);
   const lastPointerPos = useRef(DEFAULT_POSITION);
+  const copyTimeoutRef = useRef(null);
 
   // Preload frame twibbon sekali saat komponen mount
   useEffect(() => {
@@ -31,6 +62,12 @@ export default function TwibbonPage() {
     };
     return () => {
       active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
     };
   }, []);
 
@@ -161,6 +198,28 @@ export default function TwibbonPage() {
     }
   };
 
+  const handleCopyCaption = async (type, text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+    setCopiedType(type);
+    copyTimeoutRef.current = setTimeout(() => {
+      setCopiedType(null);
+    }, 1800);
+  };
+
   return (
     <main className="min-h-screen bg-[#F5EFE6] text-neutral-800 font-sans py-10 px-4 flex flex-col items-center">
       {/* Header */}
@@ -234,10 +293,10 @@ export default function TwibbonPage() {
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-neutral-900">
-                  ok selesai coba cek galeri deh
-                 </p>
+                  Downloaded! 🎉
+                </p>
                 <p className="text-xs text-neutral-700 mt-0.5">
-                  Jangan lupa dishare - salam albinaa festival #chasethegoldshinetheworld
+                  Jangan lupa bagikan ke temen-temen biar makin rame!
                 </p>
               </div>
               <button
@@ -255,10 +314,41 @@ export default function TwibbonPage() {
               onClick={handleSharePage}
               className="w-full py-2 px-3 rounded-xl bg-[#DDD6FE] hover:bg-[#C4B5FD] border border-black/60 font-bold text-xs text-neutral-900 transition cursor-pointer"
             >
-              🔗 klik untuk viralin
+              🔗 Bagikan ke Temen-Temen
             </button>
           </div>
         )}
+
+        {/* Tombol Copy Caption Panitia & Peserta */}
+        <div className="bg-white/80 p-3 rounded-2xl border border-black/60 space-y-2">
+          <p className="text-xs font-semibold text-neutral-800">
+            ini caption nya silahkan disalin
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => handleCopyCaption("panitia", CAPTION_PANITIA)}
+              className="py-2.5 px-3 rounded-xl bg-[#DDD6FE] hover:bg-[#C4B5FD] border border-black/60 font-semibold text-xs text-neutral-900 transition shadow-[2px_2px_0px_rgba(0,0,0,0.6)] active:translate-y-0.5 cursor-pointer"
+            >
+              {copiedType === "panitia"
+                ? "✅ Caption Panitia Disalin!"
+                : "📋 Caption Panitia"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleCopyCaption("peserta", CAPTION_PESERTA)}
+              className="py-2.5 px-3 rounded-xl bg-[#FEF08A] hover:bg-[#FDE047] border border-black/60 font-semibold text-xs text-neutral-900 transition shadow-[2px_2px_0px_rgba(0,0,0,0.6)] active:translate-y-0.5 cursor-pointer"
+            >
+              {copiedType === "peserta"
+                ? "✅ Caption Peserta Disalin!"
+                : "📋Caption Peserta"}
+            </button>
+          </div>
+          <p className="text-xs font-sans text-neutral-800">
+            itu namanya diganti, sama teks harapan yang di caption peserta juga boleh diganti
+          </p>
+        </div>
 
         {/* Tombol Aksi */}
         <div className="flex flex-col gap-3">
