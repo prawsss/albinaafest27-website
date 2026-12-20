@@ -5,7 +5,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 const CANVAS_WIDTH = 1080;
 const CANVAS_HEIGHT = 1350;
 const FRAME_SRC = "/twibbon.png";
-const MAX_SOURCE_SIDE = 2400;
+const MAX_SOURCE_SIDE = 1600;
 const DEFAULT_POSITION = { x: 0, y: 0 };
 const DEFAULT_SCALE = 1;
 const SHARE_TEXT = "Yuk bikin twibbon Albinaa Festival 2027 juga!";
@@ -79,6 +79,15 @@ export default function TwibbonPage() {
   const canvasRef = useRef(null);
   const lastPointerPos = useRef(DEFAULT_POSITION);
   const copyTimeoutRef = useRef(null);
+  const prevObjectUrlRef = useRef("");
+
+  const setSafeDownloadUrl = useCallback((nextUrl) => {
+    if (prevObjectUrlRef.current && prevObjectUrlRef.current.startsWith("blob:")) {
+      URL.revokeObjectURL(prevObjectUrlRef.current);
+    }
+    prevObjectUrlRef.current = nextUrl.startsWith("blob:") ? nextUrl : "";
+    setDownloadUrl(nextUrl);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -106,16 +115,11 @@ export default function TwibbonPage() {
   useEffect(() => {
     return () => {
       if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (downloadUrl) {
-        URL.revokeObjectURL(downloadUrl);
+      if (prevObjectUrlRef.current && prevObjectUrlRef.current.startsWith("blob:")) {
+        URL.revokeObjectURL(prevObjectUrlRef.current);
       }
     };
-  }, [downloadUrl]);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -197,6 +201,16 @@ export default function TwibbonPage() {
     reader.readAsDataURL(file);
   };
 
+  const triggerLinkDownload = (url, filename) => {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
   const handlePointerDown = (e) => {
     if (!userImg) return;
     try {
@@ -243,33 +257,42 @@ export default function TwibbonPage() {
     if (!canvas || !userImg) return;
 
     setStatusMessage("");
+    const filename = "twibbon-AlbinaaFestival2027.png";
+
+    const finalizeDownload = (url) => {
+      setSafeDownloadUrl(url);
+      try {
+        triggerLinkDownload(url, filename);
+      } catch {
+        // Jika auto-download diblokir browser HP, user tetap bisa buka lewat tombol
+      }
+      setShowDownloadedPrompt(true);
+      setShareStatus("");
+    };
 
     try {
       canvas.toBlob((blob) => {
-        if (!blob) {
-          setStatusMessage("Gagal membuat file gambar di browser ini.");
+        if (blob) {
+          const objectUrl = URL.createObjectURL(blob);
+          finalizeDownload(objectUrl);
           return;
         }
 
-        const objectUrl = URL.createObjectURL(blob);
-        setDownloadUrl((prev) => {
-          if (prev) URL.revokeObjectURL(prev);
-          return objectUrl;
-        });
-
-        const link = document.createElement("a");
-        link.href = objectUrl;
-        link.download = "twibbon-AlbinaaFestival2027.png";
-        link.rel = "noopener";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        setShowDownloadedPrompt(true);
-        setShareStatus("");
+        // Fallback jika toBlob mengembalikan null di browser HP tertentu
+        try {
+          const dataUrl = canvas.toDataURL("image/png");
+          finalizeDownload(dataUrl);
+        } catch {
+          setStatusMessage("Gagal membuat file gambar di browser ini.");
+        }
       }, "image/png");
     } catch {
-      setStatusMessage("Gagal mengekspor gambar di browser ini.");
+      try {
+        const dataUrl = canvas.toDataURL("image/png");
+        finalizeDownload(dataUrl);
+      } catch {
+        setStatusMessage("Gagal mengekspor gambar di browser ini.");
+      }
     }
   };
 
@@ -342,12 +365,12 @@ export default function TwibbonPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F5EFE6] text-neutral-800 font-sans py-10 px-4 flex flex-col items-center">
+    <main className="min-h-dvh bg-[#F5EFE6] text-neutral-800 font-sans py-10 px-4 flex flex-col items-center">
       {/* Header */}
       <div className="max-w-md w-full text-center mb-6 mt-14">
-        <a className="inline-block px-3 py-1 mb-2 text-xs font-semibold rounded-full bg-[#DDD6FE] border border-black/60">
+        <span className="inline-block px-3 py-1 mb-2 text-xs font-semibold rounded-full bg-[#DDD6FE] border border-black/60">
           albinaafestival.id
-        </a>
+        </span>
         <h1 className="text-3xl font-bold tracking-tight">Buat Twibbon‼️</h1>
         <p className="text-sm text-neutral-600 mt-1">
           Ambil atau unggah foto, lalu atur posisinya.
@@ -362,7 +385,9 @@ export default function TwibbonPage() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-black/60 bg-[#EFE9DF] cursor-grab active:cursor-grabbing select-none touch-none"
+          className={`relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-black/60 bg-[#EFE9DF] select-none ${
+            userImg && isDragging ? "touch-none cursor-grabbing" : "touch-pan-y cursor-grab"
+          }`}
         >
           <canvas
             ref={canvasRef}
@@ -423,7 +448,7 @@ export default function TwibbonPage() {
                   udah kedownload, coba cek galeri
                 </p>
                 <p className="text-xs text-neutral-700 mt-0.5">
-                  Jangan lupa share ke temen-temen biar makin rame
+                  Jika belum masuk otomatis, buka gambar lalu simpan/tekan lama di HP.
                 </p>
               </div>
               <button
@@ -439,11 +464,12 @@ export default function TwibbonPage() {
             {downloadUrl && (
               <a
                 href={downloadUrl}
+                download="twibbon-AlbinaaFestival2027.png"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full text-center py-2 px-3 rounded-xl bg-white hover:bg-neutral-100 border border-black/60 font-semibold text-xs text-neutral-900 transition"
               >
-                Buka Gambar (kalau nggak otomatis masuk)
+                Buka / Simpan Gambar
               </a>
             )}
 
