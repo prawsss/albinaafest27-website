@@ -121,7 +121,7 @@ const handleDragEnd = (event, info, index) => {
           <ChevronRight className="w-6 h-6" />
         </button>
 
-        <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-amber-400/50 z-0"></div>
+        <div className="absolute left-0 right-0 top-30% h-0.5 bg-amber-400/50 z-0"></div>
 
         <div
           ref={carouselRef}
