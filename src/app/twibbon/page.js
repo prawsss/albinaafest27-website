@@ -5,18 +5,19 @@ import { useState, useRef, useEffect, useCallback } from "react";
 const CANVAS_WIDTH = 1080;
 const CANVAS_HEIGHT = 1350;
 const FRAME_SRC = "/twibbon.png";
+const MAX_SOURCE_SIDE = 2400;
 const DEFAULT_POSITION = { x: 0, y: 0 };
 const DEFAULT_SCALE = 1;
 const SHARE_TEXT = "Yuk bikin twibbon Albinaa Festival 2027 juga!";
 
-const CAPTION_PESERTA = `​⟦🌙✨ I'm ready to participate in 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕 ‼️🪔 ⟧
+const CAPTION_PESERTA = `⟦🌙✨ I'm ready to participate in 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕 ‼️🪔 ⟧
 "𝑪𝒉𝒂𝒔𝒆 𝑻𝒉𝒆 𝑮𝒐𝒍𝒅, 𝑺𝒉𝒊𝒏𝒆 𝑻𝒉𝒆 𝑾𝒐𝒓𝒍𝒅"
 ・・・・★・・・・★ ・・・・
-​Bersiaplah unjuk kemampuan dan menyinari peradaban! Hai semua, namaku ✦[Nama]✦, siap untuk mengejar juara 🏆 dan menebar kebaikan untuk sesama. ✨
-​Di 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕, harapan saya adalah bisa membuktikan kemampuan saya dan berpartisipasi dalam kegiatan yang bermanfaat bagi diri dan sesama. 🌟
-​So, what are you waiting for? Come join the fun‼️
+Bersiaplah unjuk kemampuan dan menyinari peradaban! Hai semua, namaku ✦[Nama]✦, siap untuk mengejar juara 🏆 dan menebar kebaikan untuk sesama. ✨
+Di 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎𝟐𝟕, harapan saya adalah bisa membuktikan kemampuan saya dan berpartisipasi dalam kegiatan yang bermanfaat bagi diri dan sesama. 🌟
+So, what are you waiting for? Come join the fun‼️
 ✨ 🕌 𝑨 𝑳 𝑩 𝑰 𝑵 𝑨 𝑨   𝑭 𝑬 𝑺 𝑻 𝑰 𝑽 𝑨 𝑳   𝟐 𝟎 𝟐 𝟕 🌌✨
-​════════════════════════
+════════════════════════
 Buat twibbonmu di:
 albinaafestival.id/twibbon
 
@@ -31,20 +32,47 @@ Melalui 𝐀𝐋𝐁𝐈𝐍𝐀𝐀 𝐅𝐄𝐒𝐓𝐈𝐕𝐀𝐋 𝟐𝟎�
 So, what are you waiting for? Let's make history together‼️
 ✨ 🕌 𝑨 𝑳 𝑩 𝑰 𝑵 𝑨 𝑨   𝑭 𝑬 𝑺 𝑻 𝑰 𝑽 𝑨 𝑳   𝟐 𝟎 𝟐 𝟕 🌌✨
 
-​════════════════════════
+════════════════════════
 Buat twibbonmu di:
 albinaafestival.id/twibbon
 
 #albinaafestival2027
 @albinaafestival`;
 
+function normalizeImageSource(img) {
+  const width = img.naturalWidth || img.width || 0;
+  const height = img.naturalHeight || img.height || 0;
+  if (!width || !height) return null;
+
+  const maxSide = Math.max(width, height);
+  if (maxSide <= MAX_SOURCE_SIDE) {
+    return { source: img, width, height };
+  }
+
+  const ratio = MAX_SOURCE_SIDE / maxSide;
+  const targetWidth = Math.max(1, Math.round(width * ratio));
+  const targetHeight = Math.max(1, Math.round(height * ratio));
+
+  const offscreen = document.createElement("canvas");
+  offscreen.width = targetWidth;
+  offscreen.height = targetHeight;
+
+  const ctx = offscreen.getContext("2d");
+  if (!ctx) return { source: img, width, height };
+
+  ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+  return { source: offscreen, width: targetWidth, height: targetHeight };
+}
+
 export default function TwibbonPage() {
-  const [userImgObj, setUserImgObj] = useState(null);
-  const [frameImgObj, setFrameImgObj] = useState(null);
+  const [userImg, setUserImg] = useState(null);
+  const [frameImg, setFrameImg] = useState(null);
+  const [statusMessage, setStatusMessage] = useState("");
   const [scale, setScale] = useState(DEFAULT_SCALE);
   const [position, setPosition] = useState(DEFAULT_POSITION);
   const [isDragging, setIsDragging] = useState(false);
   const [showDownloadedPrompt, setShowDownloadedPrompt] = useState(false);
+  const [downloadUrl, setDownloadUrl] = useState("");
   const [shareStatus, setShareStatus] = useState("");
   const [copiedType, setCopiedType] = useState(null);
 
@@ -52,14 +80,24 @@ export default function TwibbonPage() {
   const lastPointerPos = useRef(DEFAULT_POSITION);
   const copyTimeoutRef = useRef(null);
 
-  // Preload frame twibbon sekali saat komponen mount
   useEffect(() => {
     let active = true;
     const img = new Image();
-    img.src = FRAME_SRC;
+
     img.onload = () => {
-      if (active) setFrameImgObj(img);
+      if (!active) return;
+      const w = img.naturalWidth || img.width || CANVAS_WIDTH;
+      const h = img.naturalHeight || img.height || CANVAS_HEIGHT;
+      setFrameImg({ source: img, width: w, height: h });
     };
+
+    img.onerror = () => {
+      if (!active) return;
+      setStatusMessage("Frame /twibbon.png gagal dimuat. Cek file di folder public/.");
+    };
+
+    img.src = FRAME_SRC;
+
     return () => {
       active = false;
     };
@@ -71,11 +109,19 @@ export default function TwibbonPage() {
     };
   }, []);
 
-  // Render canvas dari objek gambar yang sudah di-cache di memori
+  useEffect(() => {
+    return () => {
+      if (downloadUrl) {
+        URL.revokeObjectURL(downloadUrl);
+      }
+    };
+  }, [downloadUrl]);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
     if (canvas.width !== CANVAS_WIDTH) canvas.width = CANVAS_WIDTH;
     if (canvas.height !== CANVAS_HEIGHT) canvas.height = CANVAS_HEIGHT;
@@ -84,26 +130,26 @@ export default function TwibbonPage() {
     ctx.fillStyle = "#FAF7F2";
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-    if (userImgObj) {
+    if (userImg && userImg.width > 0 && userImg.height > 0) {
       const baseScale = Math.max(
-        CANVAS_WIDTH / userImgObj.width,
-        CANVAS_HEIGHT / userImgObj.height
+        CANVAS_WIDTH / userImg.width,
+        CANVAS_HEIGHT / userImg.height
       );
       const finalScale = baseScale * scale;
 
-      const drawWidth = userImgObj.width * finalScale;
-      const drawHeight = userImgObj.height * finalScale;
+      const drawWidth = userImg.width * finalScale;
+      const drawHeight = userImg.height * finalScale;
 
       const offsetX = (CANVAS_WIDTH - drawWidth) / 2 + position.x;
       const offsetY = (CANVAS_HEIGHT - drawHeight) / 2 + position.y;
 
-      ctx.drawImage(userImgObj, offsetX, offsetY, drawWidth, drawHeight);
+      ctx.drawImage(userImg.source, offsetX, offsetY, drawWidth, drawHeight);
     }
 
-    if (frameImgObj) {
-      ctx.drawImage(frameImgObj, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+    if (frameImg && frameImg.width > 0 && frameImg.height > 0) {
+      ctx.drawImage(frameImg.source, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
     }
-  }, [userImgObj, frameImgObj, scale, position]);
+  }, [userImg, frameImg, scale, position]);
 
   const resetTransform = useCallback(() => {
     setScale(DEFAULT_SCALE);
@@ -112,31 +158,58 @@ export default function TwibbonPage() {
 
   const handleImageUpload = (e) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
 
+    setStatusMessage("");
+    setShowDownloadedPrompt(false);
+
     const reader = new FileReader();
+
+    reader.onerror = () => {
+      setStatusMessage("Gagal membaca file gambar.");
+    };
+
     reader.onload = () => {
+      if (typeof reader.result !== "string") {
+        setStatusMessage("Format hasil baca file tidak valid.");
+        return;
+      }
+
       const img = new Image();
       img.onload = () => {
-        setUserImgObj(img);
-        setShowDownloadedPrompt(false);
+        const prepared = normalizeImageSource(img);
+        if (!prepared) {
+          setStatusMessage("Dimensi gambar tidak terbaca.");
+          return;
+        }
+        setUserImg(prepared);
         resetTransform();
       };
+
+      img.onerror = () => {
+        setStatusMessage("Gambar tidak bisa dibuka oleh browser ini.");
+      };
+
       img.src = reader.result;
     };
+
     reader.readAsDataURL(file);
-    e.target.value = "";
   };
 
   const handlePointerDown = (e) => {
-    if (!userImgObj) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
+    if (!userImg) return;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Abaikan jika browser menolak pointer capture
+    }
     setIsDragging(true);
     lastPointerPos.current = { x: e.clientX, y: e.clientY };
   };
 
   const handlePointerMove = (e) => {
-    if (!isDragging || !userImgObj || !canvasRef.current) return;
+    if (!isDragging || !userImg || !canvasRef.current) return;
 
     const rect = canvasRef.current.getBoundingClientRect();
     if (!rect.width) return;
@@ -155,28 +228,55 @@ export default function TwibbonPage() {
 
   const handlePointerUp = (e) => {
     if (!isDragging) return;
-    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
+    try {
+      if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Abaikan jika sudah terlepas
     }
     setIsDragging(false);
   };
 
   const handleDownload = () => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const link = document.createElement("a");
-    link.download = "twibbon-AlbinaaFestival2027.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+    if (!canvas || !userImg) return;
 
-    setShowDownloadedPrompt(true);
-    setShareStatus("");
+    setStatusMessage("");
+
+    try {
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          setStatusMessage("Gagal membuat file gambar di browser ini.");
+          return;
+        }
+
+        const objectUrl = URL.createObjectURL(blob);
+        setDownloadUrl((prev) => {
+          if (prev) URL.revokeObjectURL(prev);
+          return objectUrl;
+        });
+
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = "twibbon-AlbinaaFestival2027.png";
+        link.rel = "noopener";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setShowDownloadedPrompt(true);
+        setShareStatus("");
+      }, "image/png");
+    } catch {
+      setStatusMessage("Gagal mengekspor gambar di browser ini.");
+    }
   };
 
   const handleSharePage = async () => {
     const shareUrl = window.location.href;
 
-    if (navigator.share) {
+    if (typeof navigator.share === "function") {
       try {
         await navigator.share({
           title: "Buat Twibbon — Albinaa Festival 2027",
@@ -190,31 +290,52 @@ export default function TwibbonPage() {
       }
     }
 
-    try {
-      await navigator.clipboard.writeText(`${SHARE_TEXT} ${shareUrl}`);
-      setShareStatus("Link disalin! Tinggal paste ke temen-temen.");
-    } catch {
-      setShareStatus(`Bagikan link ini ke temen-temen: ${shareUrl}`);
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(`${SHARE_TEXT} ${shareUrl}`);
+        setShareStatus("Link disalin! Tinggal paste ke temen-temen.");
+        return;
+      } catch {
+        // Lanjut ke pesan manual
+      }
     }
+
+    setShareStatus(`Salin link ini: ${shareUrl}`);
   };
 
   const handleCopyCaption = async (type, text) => {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;   
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      textarea.remove();
+    let copied = false;
+
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (!copied) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.top = "0";
+        textarea.style.left = "0";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        copied = document.execCommand("copy");
+        textarea.remove();
+      } catch {
+        copied = false;
+      }
     }
 
     if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
-    setCopiedType(type);
+    setCopiedType(copied ? type : "error");
     copyTimeoutRef.current = setTimeout(() => {
       setCopiedType(null);
     }, 1800);
@@ -223,7 +344,7 @@ export default function TwibbonPage() {
   return (
     <main className="min-h-screen bg-[#F5EFE6] text-neutral-800 font-sans py-10 px-4 flex flex-col items-center">
       {/* Header */}
-      <div className="max-w-md w-full text-center mb-6 mt-15">
+      <div className="max-w-md w-full text-center mb-6 mt-14">
         <a className="inline-block px-3 py-1 mb-2 text-xs font-semibold rounded-full bg-[#DDD6FE] border border-black/60">
           albinaafestival.id
         </a>
@@ -247,7 +368,7 @@ export default function TwibbonPage() {
             ref={canvasRef}
             className="w-full h-full object-contain pointer-events-none"
           />
-          {!userImgObj && (
+          {!userImg && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <span className="bg-white/90 px-3 py-1.5 rounded-xl text-xs font-medium border border-black/60">
                 pilih foto dulu!
@@ -256,8 +377,14 @@ export default function TwibbonPage() {
           )}
         </div>
 
+        {statusMessage && (
+          <p className="text-xs font-medium text-red-700 bg-red-100 border border-red-400 rounded-xl px-3 py-2">
+            {statusMessage}
+          </p>
+        )}
+
         {/* Kontrol Zoom & Reset */}
-        {userImgObj && (
+        {userImg && (
           <div className="bg-white/80 p-3 rounded-2xl border border-black/60 space-y-2">
             <div className="flex justify-between items-center text-xs font-semibold">
               <span>Perbesar / Perkecil (Zoom)</span>
@@ -309,6 +436,17 @@ export default function TwibbonPage() {
               </button>
             </div>
 
+            {downloadUrl && (
+              <a
+                href={downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full text-center py-2 px-3 rounded-xl bg-white hover:bg-neutral-100 border border-black/60 font-semibold text-xs text-neutral-900 transition"
+              >
+                Buka Gambar (kalau nggak otomatis masuk)
+              </a>
+            )}
+
             <button
               type="button"
               onClick={handleSharePage}
@@ -342,9 +480,14 @@ export default function TwibbonPage() {
             >
               {copiedType === "peserta"
                 ? "✅ Caption Peserta Disalin!"
-                : "📋Caption Peserta"}
+                : "📋 Caption Peserta"}
             </button>
           </div>
+          {copiedType === "error" && (
+            <p className="text-[11px] text-red-700">
+              Gagal menyalin otomatis. Pastikan halaman dibuka lewat HTTPS atau localhost.
+            </p>
+          )}
           <p className="text-xs font-sans text-neutral-800 mt-2">
             itu namanya diganti, sama teks harapan yang di caption peserta juga boleh diganti
           </p>
@@ -378,7 +521,7 @@ export default function TwibbonPage() {
           <button
             type="button"
             onClick={handleDownload}
-            disabled={!userImgObj}
+            disabled={!userImg}
             className="w-full py-3 px-4 rounded-2xl bg-neutral-900 text-white hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed border border-black/60 font-bold text-sm transition shadow-[2px_2px_0px_rgba(0,0,0,0.6)] active:translate-y-0.5 cursor-pointer"
           >
             Download Twibbon
