@@ -344,10 +344,10 @@ export default function Home() {
           </div>
         </div>
 
-       {/* SEKSI TIMELINE 
+       {/* SEKSI TIMELINE*/} 
 <div className="w-full mt-12">
-  <HorizontalEventTimelineCarousel />
-</div> */}
+  
+</div> 
       </section> 
 
       <ContactWidget />
