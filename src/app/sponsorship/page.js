@@ -13,53 +13,60 @@ export default function SponsorshipPage() {
          "Pencantuman logo/nama perusahaan pada backdrop setiap kegiatan.", "Pencantuman logo/nama perusahaan pada setiap cabang lomba.", "Pencantuman logo/nama perusahaan pada Map of Venue Usbu’ Tsaqofy 2027.", "Pencantuman logo/nama perusahaan pada banner Bazar.", "Pencantuman logo/nama perusahaan pada website ALBINAA FESTIVAL 2027.", "Pencantuman logo/nama perusahaan pada T-Shirt panitia.", "Pencantuman logo/nama perusahaan pada post instastory official ALBINAAFESTIVAL.", "Pencantuman logo/nama perusahaan pada name tag panitia.", "Pencantuman logo/nama perusahaan pada baliho jalan", "Pencantuman logo/nama pada short movie J-Cave.", "Pencantuman logo/nama perusahaan pada sertifikat juara ALBINAA FESTIVAL.", "Pencantuman logo/nama perusahaan pada sertifikat juara Usbu Tsaqofy Internal.", "Penyebutan nama perusahaan sebagai sponsor oleh Master of Ceremony.", "Pemutaran tvc pada J-Cave*.", "Pemutaran tvc pada instastory official ALBINAA FESTIVAL*.", "Pemutaran tvc pada instastory official ALBINAA FESTIVAL*.", "Hak memasang umbul umbul sebanyak 30 buah*.", "Hak membagikan brosur pada saat kegiatan sebanyak 350 buah*", "Bendera sponsor gantung sebanyak 20 buah*.", "Ucapan terima kasih pada saat pembukaan dan penutupan acara.", "Pencantuman logo/nama perusahaan pada trailer ALBINAA FESTIVAL.", "Pencantuman logo/nama perusahaan pada backdrop kegiatan ALBINAA FESTIVAL Talkshow.", "Post video promosi oleh panitia dari setiap cabang lomba", "Pencantuman logo/nama perusahaan pada trofi juara umum Usbu Tsaqofy internal.", "Pencantuman logo/nama perusahaan pada spanduk kegiatan bakti sosial.", "Pencantuman logo/nama perusahaan pada spanduk kegiatan bakti sosial.", "Pencantuman logo/nama perusahaan pada lapangan basket dengan ukuran lebih besar dari paket sebelumnya (sesuai kondisi lapangan).", "Kesempatan memberikan sambutan pada jeda acara ALBINAA FESTIVAL Talkshow.", "Kesempatan untuk kolaborasi kegiatan*.", "Hak mendirikan stand sponsor pada bazaar ALBINAA FESTIVAL 2027*.", "Pengiklanan oleh host ALBINAA FESTIVAL Talkshow.", "Hak membagikan merchandise sponsor kepada seluruh peserta ALBINAA FESTIVAL 2027.", "Pencantuman link Perusahaan pada website ALBINAA FESTIVAL."], 
     },
     {
-      title: "Emerald",
+      title: (<i><u>EMERALD PACKAGE (Rp60.000.000,00.)</u></i>),
       desc: "Paket kemitraan tingkat tinggi dengan prioritas penempatan logo dan berbagai keuntungan eksklusif untuk memperkuat eksposur merek Anda.",
       textColor: "text-emerald-400",
       shadowColor: "hover:shadow-emerald-400/30",
-      benefits: ["Pencantuman logo/nama perusahaan pada backdrop setiap kegiatan.", "Pencantuman logo/nama perusahaan pada banner bazzar", "3.  Pencantuman logo/nama perusahaan pada setiap cabang lomba", "E-Sertifikat apresiasi"],
+      benefits: ["Pencantuman logo/nama perusahaan pada backdrop setiap kegiatan.", "Pencantuman logo/nama perusahaan pada spanduk utama.", "Pencantuman logo/nama perusahaan pada setiap cabang lomba.", "Pencantuman logo/nama perusahaan pada Map of Venue Usbu’ Tsaqofy 2027", "Pencantuman logo/nama perusahaan pada banner Bazar.", "Pencantuman logo/nama perusahaan pada website ALBINAA FESTIVAL 2027.", "Pencantuman logo/nama perusahaan pada T-Shirt panitia.", "Pencantuman logo/nama perusahaan pada post instastory official ALBINAA FESTIVAL.", "Pencantuman logo/nama perusahaan pada name tag panitia.", "Pencantuman logo/nama perusahaan pada baliho jalan", "Pencantuman logo/nama pada short movie J-Cave. ", "Pencantuman logo/nama perusahaan pada sertifikat juara ALBINAA FESTIVAL.", "Pencantuman logo/nama perusahaan pada sertifikat juara Usbu Tsaqofy Internal.", "Penyebutan nama perusahaan sebagai sponsor oleh Master of Ceremony.", "Pemutaran tvc pada J-Cave*. ", "Pemutaran tvc pada instastory official ALBINAA FESTIVAL*.", "Pencantuman logo/nama perusahaan pada balon supporter sebanyak 25 buah*", "Hak memasang umbul umbul sebanyak 25 buah*. ", "Hak membagikan brosur pada saat kegiatan sebanyak 300 buah* ", "Bendera sponsor gantung sebanyak 15 buah*. ", "Ucapan terima kasih pada saat pembukaan dan penutupan acara. ", "Pencantuman logo/nama perusahaan pada trailer ALBINAA FESTIVAL. ", "Pencantuman logo/nama perusahaan pada backdrop kegiatan ALBINAA FESTIVAL Talkshow. ", "Post video promosi oleh panitia dari setiap cabang lomba", "Pencantuman logo/nama perusahaan pada trofi juara umum Usbu Tsaqofy internal.", "Pencantuman logo/nama perusahaan pada spanduk kegiatan bakti sosial. ", "Pemaparan perusahaan/instansi sebagai sponsor oleh Master of Ceremony.", "Pencantuman logo/nama perusahaan pada lapangan basket dengan ukuran lebih besar dari paket sebelumnya (sesuai kondisi lapangan). ", "Kesempatan memberikan sambutan pada jeda acara ALBINAA FESTIVAL Talkshow. ", "Hak mendirikan stand sponsor pada bazaar ALBINAA FESTIVAL 2027*. ", "Hak membagikan merchandise sponsor kepada seluruh peserta ALBINAA FESTIVAL 2027. ", "Pencantuman link Perusahaan pada website ALBINAA FESTIVAL. "],
     },
     {
-      title: "Diamond",
+      title: (<i><u>DIAMOND PACKAGE (Rp35.000.000,00.)</u></i>),
       desc: "Pilihan populer bagi korporasi yang menginginkan jangkauan audiens luas serta interaksi langsung melalui berbagai media promosi festival.",
       textColor: "text-indigo-400",
       shadowColor: "hover:shadow-purple-500/40",
-      benefits: [],
+      benefits: ["Pencantuman logo/nama perusahaan pada backdrop setiap kegiatan. ", "Pencantuman logo/nama perusahaan pada spanduk utama. ", "Pencantuman logo/nama perusahaan pada setiap cabang lomba. ", "Pencantuman logo/nama perusahaan pada Map of Venue Usbu’ Tsaqofy 2027. ", "Pencantuman logo/nama perusahaan pada banner Bazar. ", "Pencantuman logo/nama perusahaan pada website ALBINAA FESTIVAL 2027. ", "Pencantuman logo/nama perusahaan pada T-Shirt panitia. ", "Pencantuman logo/nama perusahaan pada post instastory official ALBINAA FESTIVAL. ", "Pencantuman logo/nama perusahaan pada name tag panitia. ", "Pencantuman logo/nama perusahaan pada baliho jalan ", "Pencantuman logo/nama pada short movie J-Cave. ", "Pencantuman logo/nama perusahaan pada sertifikat juara ALBINAA FESTIVAL. ", "Pencantuman logo/nama perusahaan pada sertifikat juara Usbu Tsaqofy Internal. ", "Penyebutan nama perusahaan sebagai sponsor oleh Master of Ceremony. ", "Pemutaran tvc pada J-Cave*. ", "Pemutaran tvc pada instastory official ALBINAA FESTIVAL*", "Pencantuman logo/nama perusahaan pada balon supporter sebanyak 20 buah* ", "Hak memasang umbul umbul sebanyak 20 buah*. ", "Hak membagikan brosur pada saat kegiatan sebanyak 250 buah* ", "Bendera sponsor gantung sebanyak 10 buah*. ", "Ucapan terima kasih pada saat pembukaan dan penutupan acara. ", "Pencantuman logo/nama perusahaan pada trailer ALBINAA FESTIVAL. ", "Pencantuman logo/nama perusahaan pada backdrop kegiatan ALBINAA FESTIVAL Talkshow. ", "Post video promosi oleh panitia dari setiap cabang lomba. ", "Pencantuman logo/nama perusahaan pada trofi juara umum Usbu Tsaqofy internal. ", "Pencantuman logo/nama perusahaan pada spanduk kegiatan bakti sosial. ", "Pemaparan perusahaan/instansi sebagai sponsor oleh Master of Ceremony. ", "Pencantuman logo/nama perusahaan pada lapangan basket dengan ukuran lebih besar dari paket sebelumnya (sesuai kondisi lapangan). ", "Hak mendirikan stand sponsor pada bazaar ALBINAA FESTIVAL 2027*.", "Pencantuman link Perusahaan pada website ALBINAA FESTIVAL. "],
     },
     {
-      title: "Ruby",
+      title: (<i><u>RUBY PACKAGE (Rp20.000.000,00.)</u></i>),
       desc: "Kemitraan strategis dengan keuntungan branding premium untuk menonjolkan posisi merek Anda di area festival.",
       textColor: "text-rose-500",
       shadowColor: "hover:shadow-rose-400/40",
-      benefits: [],
+      benefits: ["Pencantuman logo/nama perusahaan pada backdrop setiap kegiatan. ", "Pencantuman logo/nama perusahaan pada spanduk utama. ", "Pencantuman logo/nama perusahaan pada setiap cabang lomba. ", "Pencantuman logo/nama perusahaan pada Map of Venue Usbu’ Tsaqofy 2027. ", "Pencantuman logo/nama perusahaan pada banner Bazar. ", "Pencantuman logo/nama perusahaan pada website ALBINAA FESTIVAL 2027. ", "Pencantuman logo/nama perusahaan pada T-Shirt panitia. ", "Pencantuman logo/nama perusahaan pada post instastory official ALBINAA FESTIVAL. ", "Pencantuman logo/nama perusahaan pada name tag panitia. ", "Pencantuman logo/nama perusahaan pada baliho jalan ", "Pencantuman logo/nama pada short movie J-Cave. ", "Pencantuman logo/nama perusahaan pada sertifikat juara ALBINAA FESTIVAL. ", "Pencantuman logo/nama perusahaan pada sertifikat juara Usbu Tsaqofy Internal. ", "Penyebutan nama perusahaan sebagai sponsor oleh Master of Ceremony. ", "Pemutaran tvc pada J-Cave*. ", "Pemutaran tvc pada instastory official ALBINAA FESTIVAL*", "Pencantuman logo/nama perusahaan pada balon supporter sebanyak 15 buah* ", "Hak memasang umbul umbul sebanyak 15 buah*. ", "Hak membagikan brosur pada saat kegiatan sebanyak 150 buah* ", "Bendera sponsor gantung sebanyak 7 buah*. ", "Ucapan terima kasih pada saat pembukaan dan penutupan acara. ", "Pencantuman logo/nama perusahaan pada trailer ALBINAA FESTIVAL. ", "Pencantuman logo/nama perusahaan pada backdrop kegiatan ALBINAA FESTIVAL Talkshow. ", "Post video promosi oleh panitia dari setiap cabang lomba. ", "Pencantuman logo/nama perusahaan pada trofi juara umum Usbu Tsaqofy internal. ", "Pencantuman logo/nama perusahaan pada spanduk kegiatan bakti sosial. ", "Hak mendirikan stand sponsor pada bazaar ALBINAA FESTIVAL 2027*.", "Pencantuman link Perusahaan pada website ALBINAA FESTIVAL. " ],
     },
     {
-      title: "Platinum",
+      title: (<i><u>PLATINUM PACKAGE (Rp15.000.000,00.)</u></i>),
       desc: "Paket partnership kelas atas yang menawarkan visibilitas istimewa serta ruang promosi khusus di lokasi acara.",
       textColor: "text-neutral-100",
       shadowColor: "hover:shadow-neutral-200/50",
-      benefits: [],
+      benefits: ["Pencantuman logo/nama perusahaan pada backdrop setiap kegiatan. ", "Pencantuman logo/nama perusahaan pada spanduk utama. ", "Pencantuman logo/nama perusahaan pada setiap cabang lomba. ", "Pencantuman logo/nama perusahaan pada Map of Venue Usbu’ Tsaqofy 2027. ", "Pencantuman logo/nama perusahaan pada banner Bazar. ", "Pencantuman logo/nama perusahaan pada website ALBINAA FESTIVAL 2027. ", "Pencantuman logo/nama perusahaan pada T-Shirt panitia. ", "Pencantuman logo/nama perusahaan pada post instastory official ALBINAA FESTIVAL. ", "Pencantuman logo/nama perusahaan pada name tag panitia. ", "Pencantuman logo/nama perusahaan pada baliho jalan ", "Pencantuman logo/nama pada short movie J-Cave. ", "Pencantuman logo/nama perusahaan pada sertifikat juara ALBINAA FESTIVAL. ", "Pencantuman logo/nama perusahaan pada sertifikat juara Usbu Tsaqofy Internal. ", "Penyebutan nama perusahaan sebagai sponsor oleh Master of Ceremony. ", "Pemutaran tvc pada J-Cave*. ", "Pemutaran tvc pada instastory official ALBINAA FESTIVAL*", "Pencantuman logo/nama perusahaan pada balon supporter sebanyak 15 buah* ", "Hak memasang umbul umbul sebanyak 15 buah*. ", "Hak membagikan brosur pada saat kegiatan sebanyak 150 buah* ", "Bendera sponsor gantung sebanyak 7 buah*. ", "Ucapan terima kasih pada saat pembukaan dan penutupan acara. ", "Pencantuman logo/nama perusahaan pada trailer ALBINAA FESTIVAL", "Pencantuman logo/nama perusahaan pada backdrop kegiatan ALBINAA FESTIVAL Talkshow. ", "Pencantuman logo/nama perusahaan pada backdrop kegiatan ALBINAA FESTIVAL Talkshow. "],
     },
     {
-      title: "Gold",
-      desc: "Kemitraan tingkat menengah yang efektif untuk memperkenalkan produk atau layanan kepada ribuan peserta dan pengunjung.",
-      textColor: "text-yellow-500",
-      shadowColor: "hover:shadow-yellow-500/50",
-      benefits: [],
-    },
-    {
-      title: "Silver",
-      desc: "Pilihan kemitraan yang fleksibel dengan dukungan eksposur standar namun tetap memberikan dampak positif bagi citra merek.",
+      title: "DONATUR",
+      desc: "Donatur adalah penyumbang yang tidak terikat oleh aturan, dan secara sukarela memberikan sumbangan kepada panitia Usbu’ Tsaqofy 2027 dan ALBINAA FESTIVAL sebagai bentuk partisipasi dalam kegiatan tersebut. ",
       textColor: "text-neutral-300",
       shadowColor: "hover:shadow-neutral-400/50",
-      benefits: [],
+      
     },
     {
-      title: "Bronze",
-      desc: "Paket dukungan awal yang ramah bagi UMKM atau instansi untuk turut berpartisipasi menyukseskan Albinaa Festival 2027.",
-      textColor: "text-amber-700",
-      shadowColor: "hover:shadow-amber-600/50",
-      benefits: [],
+      title: "MEDIA PARTNER",
+      desc: "Sponsorship bagi instansi atau individu yang bersedia bekerja sama dalam bentuk dukungan promosi media melalui media massa atau digital, seperti iklan, liputan acara, atau postingan media sosial. Maka, akan berhak atas keuntungan yang sesuai dari nilai barang atau jasa yang diberikan atau dapat melakukan kesepakatan lebih lanjut mengenai keuntungan yang diperoleh. ",
+      textColor: "text-neutral-300",
+      shadowColor: "hover:shadow-neutral-400/50",
+     
+    },
+    {
+      title: "IN-KIND",
+      desc: "Sponsorship bagi instansi atau individu yang bersedia bekerja sama dalam bentuk barang atau jasa. Maka, akan berhak atas keuntungan yang sesuai dari nilai barang atau jasa yang diberikan atau dapat melakukan kesepakatan lebih lanjut mengenai keuntungan yang diperoleh. ",
+      textColor: "text-neutral-300",
+      shadowColor: "hover:shadow-neutral-400/50",
+      
+    },
+    {
+      title: "CUSTOM",
+      desc: "Sponsorship bagi instansi atau individu yang bersedia bekerja sama dan memberi dukungan dengan mengadakan kesepakatan dengan panitia terkait sponsor ataupun keuntungan. ",
+      textColor: "text-neutral-300",
+      shadowColor: "hover:shadow-neutral-400/50",
+      
     },
   ];
 
@@ -227,10 +234,10 @@ export default function SponsorshipPage() {
         </div>
 
         {/* GRID CARD */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
           {sponsorTiers.map((tier, index) => (
             <SponsorCard key={index} tier={tier} />
-          ))}
+              ))}
         </div>
       </div>
       <ContactWidget />

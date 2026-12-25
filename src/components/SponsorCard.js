@@ -14,15 +14,21 @@ export default function SponsorCard({ tier }) {
         <hr className="border-slate-800 my-4" />
 
         {/* List Benefit */}
-        <h4 className="text-xs font-semibold fomt-sans uppercase tracking-wider text-amber-400 text-left mb-3">Fasilitas / Benefit:</h4>
-        <ul className="space-y-2.5 text-left font-sans mb-8">
-          {tier.benefits.map((benefit, bIndex) => (
-            <li key={bIndex} className="text-sm text-slate-300 flex items-start gap-2">
-              <span className="text-amber-500 mt-1 shrink-0">✔</span>
-              <span>{benefit}</span>
-            </li>
-          ))}
-        </ul>
+        {tier?.benefits?.length > 0 && (
+  <>
+    <h4 className="text-xs font-semibold font-sans uppercase tracking-wider text-amber-400 text-left mb-3">
+      FASILITAS / BENEFIT:
+    </h4>
+    <ul className="space-y-2.5 text-left font-sans mb-8">
+      {tier.benefits.map((benefit, bIndex) => (
+        <li key={bIndex} className="text-sm text-slate-300 flex items-start gap-2">
+          <span className="text-amber-500 mt-1 shrink-0">✓</span>
+          <span>{benefit}</span>
+        </li>
+      ))}
+    </ul>
+  </>
+)}
       </div>
 
       {/* Bagian Tombol Aksi */}
