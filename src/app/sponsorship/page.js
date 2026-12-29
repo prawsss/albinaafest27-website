@@ -79,7 +79,7 @@ export default function SponsorshipPage() {
             <div className="relative group transform-gpu w-full sm:w-auto">
               <div className="absolute -inset-1 bg-gradient-to-r from-color-gold to-color-gold-light rounded-full blur-md opacity-30 group-hover:opacity-80 group-hover:blur-xl transition duration-500 transform-gpu pointer-events-none" />
               <a
-                href="/proposal.pdf"
+                href="/proposal 2.0.pdf"
                 download="Proposal_Sponsorship_Albinaa Festival_2027.pdf"
                 className="font-sans inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-gold to-gold-light hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold rounded-xl shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.6)] transition-all duration-300 transform hover:-translate-y-1"              
                 >

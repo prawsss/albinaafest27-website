@@ -28,7 +28,7 @@ export default function SponsorCard({ tier }) {
       {/* Bagian Tombol Aksi */}
       <div className="mt-auto">
         <a
-          href="/proposal.pdf"
+          href="/proposal 2.0.pdf"
           download={`Proposal_Sponsorship_Albinaa_Festival_2027.pdf`}
           className="block w-full py-3 text-center text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-amber-500 hover:text-slate-950 rounded-xl transition-all duration-200 border border-slate-700/50 hover:border-amber-500"
         >
