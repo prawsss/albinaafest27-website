@@ -201,7 +201,7 @@ function CompetitionCard({ cabang, description, link_logo, link_foto, onOpenModa
 // 3. PAGE UTAMA KOMPETISI
 // ============================================================================
 export default function CompetitionsPage() {
-  const REGISTRATION_URL = "";
+  const REGISTRATION_URL = "https://tally.so/r/0Vra6Z";
   const [activeModal, setActiveModal] = useState(null);
   const [showGuidebookModal, setShowGuidebookModal] = useState(false);
 
@@ -246,7 +246,15 @@ export default function CompetitionsPage() {
             {/* Tombol Register Now */}
             <div className="relative group transform-gpu">
               <div className="absolute -inset-1 bg-gradient-to-r from-color-gold to-color-gold-light rounded-full blur-md opacity-30 group-hover:opacity-80 group-hover:blur-xl transition duration-500 transform-gpu pointer-events-none" />
-              
+              <a
+                href={REGISTRATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative overflow-hidden bg-linear-to-r from-gold to-gold-light text-bg-1 px-8 py-3.5 rounded-full font-display font-bold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 inline-block text-center"
+              >
+                Register Now
+                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-[shine_0.8s_ease-in-out] transform-gpu" />
+              </a>
             </div>
 
             {/* Tombol Download Guidebook */}
@@ -465,7 +473,15 @@ export default function CompetitionsPage() {
             >
               Tutup
             </button>
-          
+            <a
+              href={REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-gradient-to-tr from-gold to-gold/60 text-color-bg-1 text-xs uppercase tracking-widest font-bold px-5 py-3 rounded-xl transition-all shadow-gold-glow hover:brightness-110 font-display"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Daftar Sekarang
+            </a>
           </div>
         </div>
       </div>
