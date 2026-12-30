@@ -25,7 +25,13 @@ export default function Navbar() {
 
         {/* CTA BUTTON (Desktop) */}
         <div className="hidden md:block">
-
+  <button
+    onClick={() => window.location.href = "/competition"}
+    className="rounded-full bg-linear-to-r from-[#d4af37] to-[#f3e5ab] px-4 py-4 font-display text-xs font-bold tracking-wider text-[#070913] hover:opacity-95 shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all uppercase cursor-pointer"
+    style={{ fontFamily: "var(--font-display)" }}
+  >
+    Daftar Sekarang
+  </button>
 </div>
 
         {/* MOBILE PILL TOGGLE BUTTON (Di Kanan) */}
@@ -62,7 +68,13 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="pt-2">
-          
+            <Link
+              href="/competition"
+              onClick={() => setIsOpen(false)}
+              className="block text-center rounded-xl bg-gradient-to-r from-gold to-gold-light px-5 py-3.5 font-display text-xs font-bold tracking-wider text-[#070913] hover:opacity-95 uppercase shadow-[0_0_20px_rgba(212,175,55,0.4)]"
+            >
+              Daftar Sekarang
+            </Link>
           </div>
         </div>
 

@@ -183,7 +183,12 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-1">
-          
+            <Link
+              href="/competition"
+              className="bg-linear-to-r from-gold to-gold-light text-bg-1 px-8 py-3.5 rounded-full font-display font-bold tracking-wider uppercase text-xs cursor-pointer transition-all duration-300 transform hover:scale-105 shadow-gold-glow inline-block text-center"
+            >
+              REGISTER NOW
+            </Link>
             <button
               onClick={() => {
                 const element = document.getElementById("ABOUT-US");
