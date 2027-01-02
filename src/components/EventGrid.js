@@ -9,7 +9,7 @@ export default function EventGrid() {
       nama: "Talkshow", 
       desc: "Sesi inspiratif bersama pembicara tamu untuk mengupas tuntas tren industri kreatif saat ini.", 
       imgKey: "talkshow",
-      guest: "To Be Announced"
+      guest: "Ulyn Nuha & Risyad Bayas'ud"
     },
     { 
       nama: "Bazaar", 
