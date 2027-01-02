@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image"
+import Image from "next/image";
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import ContactWidget from "../components/ContactWidget";
@@ -24,25 +24,25 @@ export default function Home() {
     setIsMounted(true);
     const target = new Date(TARGET_DATE).getTime();
 
-    const elementsToAnimate = document.querySelectorAll('.fade-up-element');
-    
+    const elementsToAnimate = document.querySelectorAll(".fade-up-element");
+
     const observerOptions = {
       root: null,
-      rootMargin: '0px',
-      threshold: 0.1 
+      rootMargin: "0px",
+      threshold: 0.1,
     };
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('appear');
+          entry.target.classList.add("appear");
         } else {
-          entry.target.classList.remove('appear');
+          entry.target.classList.remove("appear");
         }
       });
     }, observerOptions);
 
-    elementsToAnimate.forEach(element => {
+    elementsToAnimate.forEach((element) => {
       observer.observe(element);
     });
 
@@ -70,36 +70,34 @@ export default function Home() {
 
     return () => {
       clearInterval(interval);
-      elementsToAnimate.forEach(element => observer.unobserve(element));
+      elementsToAnimate.forEach((element) => observer.unobserve(element));
     };
   }, []);
 
   const eventsData = [
-    { 
-      nama: "Alimpiad ILMIAH", 
-      desc: "Kompetisi akademik untuk siswa SMA", 
+    {
+      nama: "Alimpiad ILMIAH",
+      desc: "Kompetisi akademik untuk siswa SMA",
       imgKey: "cover_alimpiad",
-      sectionId: "alimpiad-sma"
+      sectionId: "alimpiad-sma",
     },
-    { 
-      nama: "Alimpiad SPORT", 
-      desc: "Kompetisi olahraga untuk siswa SMA", 
+    {
+      nama: "Alimpiad SPORT",
+      desc: "Kompetisi olahraga untuk siswa SMA",
       imgKey: "cover_futsal",
-      sectionId: "sport"
+      sectionId: "sport",
     },
-    { 
-      nama: "Alympic", 
-      desc: "Kompetisi akademik dan sport untuk siswa SD", 
+    {
+      nama: "Alympic",
+      desc: "Kompetisi akademik dan sport untuk siswa SD",
       imgKey: "cover_alympic",
-      sectionId: "alympic-sd"
+      sectionId: "alympic-sd",
     },
   ];
 
   return (
     <main className="min-h-screen w-full text-text-main relative">
-      
-      {/* 🌟 BACKGROUND BINTANG KELAP-KELIP (MENUTUPI SELURUH HALAMAN DI LAPISAN PALING BELAKANG) */}
-      {/* 🌟 BACKGROUND BINTANG KELAP-KELIP (RAMAI & MENUTUPI SELURUH HALAMAN) */}
+      {/* 🌟 BACKGROUND BINTANG KELAP-KELIP */}
       <div className="fixed inset-0 pointer-events-none z-[-2] overflow-hidden">
         {/* Kelompok Bintang 1 */}
         <div className="absolute top-[4%] left-[8%] w-1.5 h-1.5 bg-violet-400 rounded-full shadow-[0_0_8px_rgba(168,85,247,0.8)] twinkle-star-1"></div>
@@ -154,7 +152,7 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <div className="relative h-screen w-full flex flex-col items-center justify-center text-center overflow-hidden z-10">
         <Image
-          src="/hero_anjay.webp" 
+          src="/hero_anjay.webp"
           alt="Alfest 2027 Hero Background"
           fill
           priority
@@ -163,7 +161,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-bg-1/70 via-bg-1/40 to-bg-1/90 backdrop-blur-[2px]" />
 
-       <div className="relative z-10 flex flex-col items-center gap-1 px-4 w-full max-w-4xl pt-24 md:pt-28">
+        <div className="relative z-10 flex flex-col items-center gap-1 px-4 w-full max-w-4xl pt-24 md:pt-28">
           <p className="text-gold text-xs md:text-sm tracking-[0.4em] uppercase font-display font-semibold">
             get ready for
           </p>
@@ -179,7 +177,7 @@ export default function Home() {
           </h2>
 
           <p className="text-sand text-base md:text-xl max-w-md font-display italic tracking-wider">
-            "Chase The Gold, Shine The World"
+            &quot;Chase The Gold, Shine The World&quot;
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-1">
@@ -191,7 +189,7 @@ export default function Home() {
             </Link>
             <button
               onClick={() => {
-                const element = document.getElementById("ABOUT-US");
+                const element = document.getElementById("tentang-kami");
                 if (element) {
                   element.scrollIntoView({
                     behavior: "smooth",
@@ -221,49 +219,46 @@ export default function Home() {
 
           {/* COUNTDOWN TIMER DENGAN MASKOT */}
           <div className="flex flex-col items-center gap-1 mt-2 relative">
-            
-  {/* MASKOT DI ATAS / SAMPING TIMER */}
-  <div className="flex items-center gap-3 mb-1">
-    <img 
-      src="/alfest-time.png" 
-      alt="Maskot Alfest" 
-      className="w-16 h-16 md:w-20 md:h-20 object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.4)] animate-bounce"
-    />
-    <span className="font-display text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-gold">
-      COUNTDOWN TO ALBINAA FESTIVAL 2027
-    </span>
-  </div>
+            <div className="flex items-center gap-3 mb-1">
+              <img
+                src="/alfest-time.png"
+                alt="Maskot Alfest"
+                className="w-16 h-16 md:w-20 md:h-20 object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.4)] animate-bounce"
+              />
+              <span className="font-display text-xs md:text-sm font-bold tracking-[0.3em] uppercase text-gold">
+                COUNTDOWN TO ALBINAA FESTIVAL 2027
+              </span>
+            </div>
 
-  <div className="flex gap-4 md:gap-8 bg-linear-to-t from-[#957b00]/40 to-black/50 backdrop-blur-xs border border-white/30 rounded-2xl px-6 py-4 md:px-10 mb-6 shadow-2xl">
-    {[
-      [isMounted ? timeLeft.Hari : "00", "Hari"],
-      [isMounted ? timeLeft.Jam : "00", "Jam"],
-      [isMounted ? timeLeft.Menit : "00", "Menit"],
-      [isMounted ? timeLeft.Detik : "00", "Detik"],
-    ].map(([val, label]) => (
-      <div key={label} className="flex flex-col items-center min-w-[50px]">
-        <span className="text-3xl md:text-4xl font-bold text-gold-light font-display tracking-normal">
-          {val}
-        </span>
-        <span className="text-[10px] text-text-muted uppercase tracking-widest mt-1 font-sans font-semibold">
-          {label}
-        </span>
-      </div>
-    ))}
-  </div>
-</div>
+            <div className="flex gap-4 md:gap-8 bg-linear-to-t from-[#957b00]/40 to-black/50 backdrop-blur-xs border border-white/30 rounded-2xl px-6 py-4 md:px-10 mb-6 shadow-2xl">
+              {[
+                [isMounted ? timeLeft.Hari : "00", "Hari"],
+                [isMounted ? timeLeft.Jam : "00", "Jam"],
+                [isMounted ? timeLeft.Menit : "00", "Menit"],
+                [isMounted ? timeLeft.Detik : "00", "Detik"],
+              ].map(([val, label]) => (
+                <div key={label} className="flex flex-col items-center min-w-[50px]">
+                  <span className="text-3xl md:text-4xl font-bold text-gold-light font-display tracking-normal">
+                    {val}
+                  </span>
+                  <span className="text-[10px] text-text-muted uppercase tracking-widest mt-1 font-sans font-semibold">
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
       </div>
-      
+
       {/* 2. ABOUT SECTION */}
       <section id="tentang-kami" className="relative py-28 px-6 md:px-12 z-20">
         <div className="max-w-6xl mx-auto rounded-[2.5rem] bg-sand text-bg-1 p-8 md:p-16 shadow-card-sand relative">
-          
-          {/* MASKOT (Diposisikan pas di pojok kanan atas card agar tidak terpotong overflow) */}
+          {/* MASKOT */}
           <div className="absolute -top-10 right-8 z-30 pointer-events-none select-none w-28 md:w-36 animate-bounce">
-            <img 
-              src="alfest-question.png" 
-              alt="Maskot Alfest" 
+            <img
+              src="/alfest-question.png"
+              alt="Maskot Alfest"
               className="w-full h-full object-contain filter drop-shadow-lg"
             />
           </div>
@@ -271,13 +266,15 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
             <div className="flex flex-col gap-6">
               <h2 className="font-display text-4xl md:text-5xl font-bold text-bg-1 tracking-wide">
-                What's Alfest?
+                What&apos;s Alfest?
               </h2>
               <p className="text-slate-700 text-justify leading-relaxed text-sm md:text-base font-sans">
-                Albinaa Festival adalah ajang kompetisi bergengsi <strong className="font-bold text-[#111]">untuk siswa laki–laki</strong> tingkat nasional yang mempertemukan pelajar tingkat SD dan SMA dari berbagai daerah di Indonesia. Bertujuan untuk menjadi sarana bagi para siswa mengasah potensi, menguji ketangkasan, memupuk jiwa sportivitas, serta membangun iklim kompetisi yang sehat dan islami.
+                Albinaa Festival adalah ajang kompetisi bergengsi{" "}
+                <strong className="font-bold text-[#111]">untuk siswa laki–laki</strong>{" "}
+                tingkat nasional yang mempertemukan pelajar tingkat SD dan SMA dari berbagai daerah di Indonesia. Bertujuan untuk menjadi sarana bagi para siswa mengasah potensi, menguji ketangkasan, memupuk jiwa sportivitas, serta membangun iklim kompetisi yang sehat dan islami.
               </p>
               <p className="font-display text-amber-900 text-2xl md:text-3xl font-bold italic">
-                "Chase the Gold, Shine the World"
+                &quot;Chase the Gold, Shine the World&quot;
               </p>
             </div>
 
@@ -288,11 +285,35 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 2B. TRAILER YOUTUBE SECTION (ENTENG) */}
+      <section className="relative py-16 px-6 z-20">
+        <div className="max-w-4xl mx-auto flex flex-col items-center gap-8">
+          <div className="text-center">
+            <h2 className="font-display text-gold text-3xl md:text-4xl font-bold text-text-main">
+              Albinaa Festival Trailer
+            </h2>
+          </div>
+
+          <div className="w-full aspect-video rounded-3xl overflow-hidden bg-[#0d1322] shadow-[0_12px_35px_-10px_rgba(212,175,55,0.25)]">
+            <iframe
+              className="w-full h-full"
+              src="https://www.youtube-nocookie.com/embed/JahE8z_Amx0"
+              title="Albinaa Festival Trailer"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
+
       {/* 3. OUR EVENTS SECTION */}
       <section className="relative py-24 px-6 z-20">
         <div className="max-w-6xl mx-auto flex flex-col items-center gap-16">
           <div className="text-center">
-            <p className="text-gold text-xs font-display tracking-[0.3em] uppercase mb-2">Championship Categories</p>
+            <p className="text-gold text-xs font-display tracking-[0.3em] uppercase mb-2">
+              Championship Categories
+            </p>
             <h2 className="font-display text-4xl md:text-5xl font-bold text-text-main">
               Our Events
             </h2>
@@ -300,26 +321,30 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full items-center">
             {eventsData.map((event) => (
-              <div 
-                key={event.nama} 
+              <div
+                key={event.nama}
                 className="relative w-full h-96 rounded-3xl overflow-hidden group cursor-pointer bg-[#0d1322] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5)] transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_35px_rgba(212,175,55,0.3)]"
               >
                 <Link href={`/competition#${event.sectionId}`} className="block w-full h-full relative z-0">
-                  <img 
+                  <img
                     src={`/${event.imgKey}.webp`}
                     alt={event.nama}
                     className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all duration-700"
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070913] via-[#070913]/70 to-transparent" />
-                  
+
                   <div className="absolute inset-0 flex flex-col items-center justify-end p-8 z-10 text-center gap-4">
                     <div className="w-16 h-16 rounded-full bg-gold/10 flex items-center justify-center overflow-hidden backdrop-blur-md shadow-[0_0_15px_rgba(212,175,55,0.2)] mb-2 group-hover:shadow-[0_0_25px_rgba(212,175,55,0.5)] transition-all duration-300">
-                      <img 
-                        src={`/logo_${event.imgKey}.png`} 
-                        alt="Icon" 
+                      <img
+                        src={`/logo_${event.imgKey}.png`}
+                        alt="Icon"
                         className="w-9 h-9 object-contain"
-                        onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
                       />
                     </div>
 
@@ -344,11 +369,9 @@ export default function Home() {
           </div>
         </div>
 
-       {/* SEKSI TIMELINE*/} 
-<div className="w-full mt-12">
-  
-</div> 
-      </section> 
+        {/* SEKSI TIMELINE */}
+        <div className="w-full mt-12"></div>
+      </section>
 
       <ContactWidget />
       {/* 🌫️ OVERLAY BLUR DI BAGIAN BAWAH */}
